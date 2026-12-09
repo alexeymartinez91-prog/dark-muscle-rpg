@@ -215,6 +215,12 @@ th{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mu
 .rank-num{width:38px;height:38px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:700;flex:0 0 auto}
 .rank-num.top{background:var(--red);color:#fff}
 .rank-row.me{background:var(--gold-bg);border-radius:12px;padding-left:8px;padding-right:8px}
+.vs-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.vs-row:last-child{border-bottom:none}
+.vs-val{font-family:Oswald,sans-serif;font-size:1.25rem;line-height:1.1}
+.vs-val.win{color:var(--red)}
+.vs-lab{text-align:center;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.vs-side.r{text-align:right}
 .chart-box{background:var(--panel2);border-radius:12px;padding:14px}
 .bar-wrap{display:flex;align-items:flex-end;gap:6px;height:140px;margin-top:12px}
 .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -306,6 +312,7 @@ button.linklike{background:none;border:none;padding:6px 4px;text-decoration:unde
     <a href="#tarjeta">Tarjeta</a>
     <p class="sidebar-group">Progreso</p>
     <a href="#liga">Liga</a>
+    <a href="#amigos">Amigos y rivales</a>
     <a href="#retos">Retos</a>
     <a href="#stats">Estadísticas</a>
     <a href="#marcas">Marcas</a>
@@ -417,7 +424,7 @@ button.linklike{background:none;border:none;padding:6px 4px;text-decoration:unde
 
   <!-- LIGA Y RANKING -->
   <section id="liga" aria-labelledby="h-liga">
-    <div class="sec-head"><div><h2 id="h-liga">Liga y ranking con amigos</h2><p>Compite cada semana por XP. Añade a tus amigos con el XP semanal que lleven (lo ves en su tarjeta) y la tabla se ordena sola. Sin cuentas ni servidores: todo queda en tu dispositivo.</p></div><span class="tag red" id="leagueTier">Liga Bronce</span></div>
+    <div class="sec-head"><div><h2 id="h-liga">Liga y ranking con amigos</h2><p>Compite cada semana por XP. Los rivales que añadas con su enlace en <a href="#amigos">Amigos y rivales</a> entran aquí solos con su XP semanal; también puedes añadir a mano el XP de un amigo (lo ves en su tarjeta) y la tabla se ordena sola. Sin cuentas ni servidores: todo queda en tu dispositivo.</p></div><span class="tag red" id="leagueTier">Liga Bronce</span></div>
     <div class="grid g2">
       <div class="league-hero">
         <h3 id="leagueTitle">Liga Bronce — Semana actual</h3>
@@ -444,6 +451,83 @@ button.linklike{background:none;border:none;padding:6px 4px;text-decoration:unde
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-red btn-sm" type="submit">Añadir al ranking</button><button class="btn btn-ghost btn-sm" type="button" id="demoFriendsBtn">Añadir 4 rivales de ejemplo</button></div>
           <p class="small muted" style="margin-top:8px">Los rivales de ejemplo son genéricos para que veas cómo funciona. Edita su XP cuando quieras o bórralos.</p>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMIGOS Y RIVALES -->
+  <section id="amigos" aria-labelledby="h-amigos">
+    <div class="sec-head"><div><h2 id="h-amigos">Amigos y rivales</h2><p>Compite con tus amigos como en Symmetry: comparte tu enlace de guerrero, quien lo abra puede crear su personaje y añadirte como rival, y luego os comparáis cara a cara y competís en la liga y en duelos. Sin cuentas ni servidor: cada jugador guarda su partida en su propio dispositivo, y el enlace solo lleva una foto de tu progreso (nombre, nivel, XP, racha y marcas) en el momento de compartirlo.</p></div><span class="tag red" id="rivalsCount">0 rivales</span></div>
+
+    <div class="card" id="inviteCard" style="display:none;margin-bottom:14px">
+      <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+        <div class="avatar-ring" id="invAvatar" style="width:72px;height:72px" aria-hidden="true"></div>
+        <div style="flex:1;min-width:230px">
+          <h3 id="invTitle">Te han retado</h3>
+          <p class="small muted" id="invText" style="margin:4px 0 10px"></p>
+          <div id="invTags" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-red btn-sm" id="invAddBtn">Añadir como rival</button>
+            <a class="btn btn-ghost btn-sm" href="#personaje" id="invCreateBtn">Crear mi personaje</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="invDismissBtn">Ahora no</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>Tu enlace de invitación</h3>
+        <p class="small muted">Este es tu enlace personal de guerrero: apunta a la web pública de DARK MUSCLE RPG y lleva dentro tu nombre, tu nivel, tu XP, tu racha y tus marcas. Compártelo por WhatsApp, Instagram o donde quieras: quien lo abra verá tu ficha, podrá crear su personaje y añadirte como rival para compararse contigo.</p>
+        <label class="f"><span>Tu enlace personal</span><input type="text" id="inviteLink" readonly /></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-red btn-sm" id="copyInviteLink">Copiar enlace</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="copyInviteCode">Copiar solo el código</button>
+        </div>
+        <p class="small muted" id="inviteNote" style="margin-top:10px"></p>
+        <p class="small muted">¿Sin enlace a mano? El código hace lo mismo: tu amigo abre el RPG en su móvil y lo pega en «Añadir rival». Y ojo: el enlace es una foto de tu progreso al compartirlo, así que si sigues entrenando, comparte un enlace nuevo para que tu ficha se actualice en su dispositivo.</p>
+      </div>
+      <div class="card">
+        <h3>Añadir rival por enlace o código</h3>
+        <p class="small muted">Pega aquí el enlace de invitación o el código de un amigo. Se guardará como tu rival en este dispositivo, entrará en tu liga semanal y podrás compararte con él y retarle en duelos.</p>
+        <form id="rivalCodeForm">
+          <label class="f"><span>Enlace o código de tu amigo</span><textarea id="rivalCode" rows="3" placeholder="Pega aquí el enlace completo o solo el código"></textarea></label>
+          <button type="submit" class="btn btn-red" style="width:100%">Añadir rival</button>
+        </form>
+        <p class="small muted" id="rivalCodeNote" aria-live="polite" style="margin-top:8px"></p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="compareCard">
+      <h3>Comparación cara a cara</h3>
+      <label class="f" style="max-width:340px"><span>Tu rival</span><select id="cmpRival"></select></label>
+      <div id="compareBody"></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h3>Tus rivales</h3>
+        <div id="rivalsList"></div>
+      </div>
+      <div class="card">
+        <h3>Duelos contra rivales</h3>
+        <p class="small muted">Lanza un duelo contra la ficha de un rival: se mide con tus números reales de este dispositivo. Si vas ganando, reclama +20 monedas (una vez por duelo).</p>
+        <form id="duelForm">
+          <div class="formgrid">
+            <label class="f"><span>Rival</span><select id="duelRival"></select></label>
+            <label class="f"><span>Se compite en</span>
+              <select id="duelMetric">
+                <option value="xp">XP total</option>
+                <option value="w">Entrenos</option>
+                <option value="sets">Volumen (series totales)</option>
+                <option value="st">Racha (días)</option>
+                <option value="rm">Mejor marca (1RM)</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-red" style="width:100%">Lanzar duelo</button>
+        </form>
+        <div id="duelsList" style="margin-top:8px"></div>
       </div>
     </div>
   </section>
@@ -685,8 +769,10 @@ button.linklike{background:none;border:none;padding:6px 4px;text-decoration:unde
         <li>Registro de entrenos: sesión, duración, ejercicios, series, esfuerzo percibido (RPE) y notas que escribas.</li>
         <li>Marcas personales: ejercicio, kilos y repeticiones.</li>
         <li>Progreso del juego: XP, nivel, monedas, habilidades, misiones reclamadas, logros, racha y días sellados.</li>
+        <li>Si añades rivales: el nombre, nivel, XP, racha y marcas que esa persona incluyó en su enlace o código de invitación, tal y como decidió compartirlos.</li>
         <li>Tu elección sobre cookies y almacenamiento, para recordarla.</li>
       </ul>
+      <p>El enlace de invitación de cada jugador lo genera y lo comparte esa persona por el canal que elija (por ejemplo, un mensaje): contiene una foto de su progreso (nombre, nivel, XP, racha y marcas) dentro del propio enlace, sin pasar por ningún servidor. Quien lo abre decide si añade a esa persona como rival en su propio dispositivo.</p>
       <p>Esos datos <strong>no se envían al responsable ni a ningún tercero</strong>, no se usan para publicidad y no se cruzan con otros servicios. El responsable no tiene acceso técnico a ellos: están en tu dispositivo, bajo tu control.</p>
       <h3>3. Datos de salud: aviso importante</h3>
       <p>Los datos de entrenamiento y marcas pueden revelar información sobre tu condición física. En el RGPD, los datos relativos a la salud son una categoría especial (artículo 9). Aquí los introduces tú, voluntariamente, y solo se guardan en tu dispositivo para que el juego funcione. Si no quieres que conste algún dato, no lo escribas o bórralo desde <a href="#datos">Tus datos</a>. Esta página no sustituye el consejo de profesionales sanitarios ni de entrenadores titulados.</p>
@@ -849,7 +935,7 @@ var ICONS={
  target:'<path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>',
  sword:'<path d="M20.9 2.4c.5-.5.5-1.2 0-1.7-.5-.5-1.2-.5-1.7 0L8.4 13.2 7 19l5.8-1.4z"/><path d="M6.2 14.8l3 3-2.7 2.7-3-3z"/><rect x="2.2" y="19.8" width="4.4" height="1.9" transform="rotate(-45 4.4 20.7)"/>'
 };
-function icon(name, size){ return '<svg viewBox="0 0 24 24" width="'+(size||24)+'" height="'+(size||24)+'" aria-hidden="true" focusable="false">'+(ICONS[name]||ICONS.star)+'</svg>'; }
+function icon(name, size){ return '<svg viewBox="0 0 24 24" fill="currentColor" width="'+(size||24)+'" height="'+(size||24)+'" aria-hidden="true" focusable="false">'+(ICONS[name]||ICONS.star)+'</svg>'; }
 
 var AVATARS=[['dumbbell','Mancuerna'],['flame','Llama'],['bolt','Rayo'],['shield','Escudo'],['crown','Corona'],['star','Estrella']];
 var CLASS_NAMES={fuerza:'Fuerza bruta', hipertrofia:'Hipertrofia', atletico:'Atlético', disciplina:'Disciplina'};
@@ -862,7 +948,7 @@ function titleFor(l){ if(l>=30) return 'Leyenda Dark Muscle'; if(l>=25) return '
 function defaultState(){ return { profile:{name:'', cls:'fuerza', avatar:'dumbbell'}, xp:0, coins:0, skillPoints:0,
  skills:{fuerza:0,hipertrofia:0,disciplina:0,nutricion:0,descanso:0}, workouts:[], prs:[], activity:{},
  daily:{}, weekly:{}, weekXp:{}, ach:[], bossClaimed:{}, lastStreakValue:0, warnedFor:'',
- friends:[], customChallenges:[], activeChallenges:{}, challengeClaimed:{}, leagueClosed:{}, kcalTarget:2800, mealGoal:'volumen', notifTime:'18:00', weightKg:80 }; }
+ friends:[], duels:[], customChallenges:[], activeChallenges:{}, challengeClaimed:{}, leagueClosed:{}, kcalTarget:2800, mealGoal:'volumen', notifTime:'18:00', weightKg:80 }; }
 
 var EXERCISES=[
  ['Press de banca','Pecho','Barra','Intermedio','3×6-10','Túmbate, pies firmes, baja la barra al pecho con control y empuja sin rebotar.'],
@@ -907,6 +993,10 @@ function challengeProgress(ch){ var start=state.activeChallenges[ch.id]; if(!sta
 var consent=null, canSave=false, state=defaultState();
 try{ var c=localStorage.getItem(CONSENT_KEY); if(c) consent=JSON.parse(c); }catch(e){}
 if(consent && consent.save){ canSave=true; try{ var s=localStorage.getItem(SAVE_KEY); if(s){ var parsed=JSON.parse(s); if(parsed && typeof parsed.xp==='number' && parsed.profile) state=Object.assign(defaultState(), parsed); } }catch(e){} }
+
+var pendingInvite=null;
+try{ var ih=window.location.hash||''; if(ih.indexOf('#invita=')===0) pendingInvite=decodeInvite(ih.slice('#invita='.length)); }catch(e){}
+sanitizeFriends();
 
 function save(){ if(!canSave) return; try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){} }
 function storeConsent(){ try{ localStorage.setItem(CONSENT_KEY, JSON.stringify(consent)); }catch(e){} }
@@ -989,6 +1079,40 @@ var SKILLS=[
  ['descanso','Recuperación','+2% de XP en cardio y movilidad por punto.']
 ];
 
+/* ---------- AMIGOS: ENLACES DE INVITACIÓN Y RIVALES ---------- */
+function mySnapshot(){ var best={}; state.prs.forEach(function(p){ if(!best[p.ex]||p.rm>best[p.ex]) best[p.ex]=p.rm; }); var prs=Object.keys(best).map(function(k){ return [k, best[k]]; }); var wk=mondayKey(); return { v:1, n:state.profile.name||'Nuevo recluta', c:state.profile.cls, a:state.profile.avatar, xp:state.xp, wxp:state.weekXp[wk]||0, st:computeStreak(), w:state.workouts.length, sets:state.workouts.reduce(function(a,x){return a+x.sets;},0), min:state.workouts.reduce(function(a,x){return a+x.minutes;},0), prs:prs, d:todayKey() }; }
+function encodeInvite(snap){ var b=btoa(unescape(encodeURIComponent(JSON.stringify(snap)))); return b.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function decodeInvite(code){ try{ var b=String(code==null?'':code).trim(); var m=b.match(/invita=([A-Za-z0-9\-_]+)/); if(m) b=m[1]; b=b.replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='='; var o=JSON.parse(decodeURIComponent(escape(atob(b)))); if(!o||typeof o.xp!=='number'||!isFinite(o.xp)||!o.n) return null; o.n=String(o.n).slice(0,24); o.c=CLASS_NAMES[o.c]?o.c:'fuerza'; var avOk=false; AVATARS.forEach(function(a){ if(a[0]===o.a) avOk=true; }); o.a=avOk?o.a:'dumbbell'; o.xp=Math.max(0, Math.floor(o.xp)); o.wxp=Math.max(0, Math.floor(Number(o.wxp)||0)); o.st=Math.max(0, Math.floor(Number(o.st)||0)); o.w=Math.max(0, Math.floor(Number(o.w)||0)); o.sets=Math.max(0, Math.floor(Number(o.sets)||0)); o.min=Math.max(0, Math.floor(Number(o.min)||0)); o.prs=(Array.isArray(o.prs)?o.prs:[]).filter(function(p){ return Array.isArray(p)&&p.length>=2; }).slice(0,12).map(function(p){ return [String(p[0]).slice(0,40), Math.max(0, Math.round((Number(p[1])||0)*10)/10)]; }); o.d=(/^\d{4}-\d{2}-\d{2}$/.test(o.d||''))?o.d:todayKey(); o.v=1; return o; }catch(e){ return null; } }
+var PUBLIC_URL='https://alexeymartinez91-prog.github.io/dark-muscle-rpg/';
+function inviteLink(){ return PUBLIC_URL+'#invita='+encodeInvite(mySnapshot()); }
+function bestPrMap(prsArr){ var m={}; (prsArr||[]).forEach(function(p){ if(!m[p[0]]||p[1]>m[p[0]]) m[p[0]]=p[1]; }); return m; }
+function myBestPrMap(){ var m={}; state.prs.forEach(function(p){ if(!m[p.ex]||p.rm>m[p.ex]) m[p.ex]=p.rm; }); return m; }
+function topRm(map){ var t=0; Object.keys(map).forEach(function(k){ if(map[k]>t) t=map[k]; }); return t; }
+function snapMetric(snap, metric){ if(metric==='xp') return snap.xp||0; if(metric==='w') return snap.w||0; if(metric==='sets') return snap.sets||0; if(metric==='st') return snap.st||0; if(metric==='rm') return topRm(bestPrMap(snap.prs)); return 0; }
+var DUEL_METRICS={xp:'XP total', w:'Entrenos', sets:'Volumen (series)', st:'Racha (días)', rm:'Mejor 1RM (kg)'};
+var compareRivalId=null, inviteDismissed=false;
+function snapFriends(){ return state.friends.filter(function(f){ return !!f.snap; }); }
+function sanitizeFriends(){ if(!Array.isArray(state.friends)) state.friends=[]; if(!Array.isArray(state.duels)) state.duels=[]; state.friends.forEach(function(f){ if(!f) return; f.xpWeek=Math.max(0, Math.floor(Number(f.xpWeek)||0)); if(f.snap){ var c=decodeInvite(encodeInvite(f.snap)); if(c) f.snap=c; else delete f.snap; } }); }
+function addRivalFromSnap(snap){ var existing=null; state.friends.forEach(function(f){ if(f.snap && f.snap.n===snap.n) existing=f; }); if(existing){ existing.snap=snap; existing.name=snap.n; existing.xpWeek=snap.wxp||0; save(); render(); toast('Ficha de '+snap.n+' actualizada: nivel '+levelFromXP(snap.xp)); return existing; } var f={id:Date.now(), name:snap.n, xpWeek:snap.wxp||0, snap:snap}; state.friends.push(f); save(); render(); toast(snap.n+' añadido como rival. ¡A compararse!'); return f; }
+function renderAmigos(){ var rivals=snapFriends(); var rc=$('rivalsCount'); if(rc) rc.textContent=rivals.length+(rivals.length===1?' rival':' rivales');
+ var linkEl=$('inviteLink'); if(linkEl && document.activeElement!==linkEl) linkEl.value=inviteLink();
+ var note=$('inviteNote'); if(note){ var me=mySnapshot(); note.textContent=state.profile.name?('El enlace muestra tu ficha ahora mismo: '+me.n+', nivel '+levelFromXP(me.xp)+', '+me.xp.toLocaleString('es-ES')+' XP, racha de '+me.st+' días, '+me.w+' entrenos y '+me.prs.length+' marcas.'):('Aún no tienes nombre de guerrero: guarda tu personaje arriba del todo y tu enlace llevará tu nombre, tu nivel, tu XP y tus marcas.'); }
+ var card=$('inviteCard'); if(card){ var show=!!(pendingInvite && !inviteDismissed && !rivals.some(function(f){ return f.snap.n===pendingInvite.n; })); card.style.display=show?'block':'none'; if(show){ var s=pendingInvite; $('invAvatar').innerHTML=icon(s.a||'dumbbell',40); $('invTitle').textContent=s.n+' te reta'; $('invText').textContent=(state.profile.name?'':'¿Nuevo por aquí? Crea tu personaje en 10 segundos con el botón de abajo y acepta el reto. ')+'Si añades a '+s.n+' como rival, su ficha quedará guardada en este dispositivo: podréis compararos cara a cara y competir en la liga y en duelos. Sin cuentas: sus datos viajan dentro del enlace y los tuyos no salen de tu dispositivo.'; $('invTags').innerHTML='<span class="tag red">Nivel '+levelFromXP(s.xp)+'</span><span class="tag">'+(s.xp||0).toLocaleString('es-ES')+' XP</span><span class="tag">Racha '+(s.st||0)+' días</span><span class="tag">'+(s.w||0)+' entrenos</span><span class="tag gold">Mejor 1RM '+topRm(bestPrMap(s.prs))+' kg</span>'; $('invAddBtn').textContent='Añadir a '+s.n+' como rival'; } }
+ renderRivals(); renderCompare(); renderDuels(); }
+function renderRivals(){ var el=$('rivalsList'); if(!el) return; var rivals=snapFriends(); if(!rivals.length){ el.innerHTML='<p class="muted">Sin rivales todavía. Comparte tu enlace para que te añadan a ti, y pega el enlace o el código de un amigo para añadirle aquí.</p>'; return; } el.innerHTML=rivals.map(function(f){ var s=f.snap; return '<div class="rank-row"><div class="rank-num">'+icon(s.a||'dumbbell',20)+'</div><div style="flex:1"><strong>'+esc(f.name)+'</strong><br /><span class="small muted">Nivel '+levelFromXP(s.xp)+' · '+(s.xp||0).toLocaleString('es-ES')+' XP · Racha '+(s.st||0)+' días · '+(s.w||0)+' entrenos<br />Ficha compartida el '+fmtDate(s.d||todayKey())+'</span></div><button type="button" class="btn btn-ghost btn-sm" data-cmp-rival="'+f.id+'">Comparar</button><button type="button" class="btn btn-ghost btn-sm" data-del-friend="'+f.id+'">Borrar</button></div>'; }).join(''); }
+function renderCompare(){ var sel=$('cmpRival'), body=$('compareBody'); if(!sel||!body) return; var rivals=snapFriends(); sel.innerHTML=rivals.map(function(f){ return '<option value="'+f.id+'">'+esc(f.name)+'</option>'; }).join(''); if(!rivals.length){ body.innerHTML='<p class="muted">Cuando añadas un rival con su enlace o su código, aquí verás la comparación lado a lado: nivel, XP, racha, entrenos, volumen y marcas.</p>'; return; } var f=rivals.filter(function(x){ return String(x.id)===String(compareRivalId); })[0]||rivals[0]; compareRivalId=f.id; sel.value=String(f.id); var me=mySnapshot(), rv=f.snap; var myMap=myBestPrMap(), rvMap=bestPrMap(rv.prs);
+ function row(label, a, b, suffix){ return '<div class="vs-row"><div class="vs-side"><span class="vs-val'+(a>b?' win':'')+'">'+a.toLocaleString('es-ES')+(suffix||'')+'</span></div><div class="vs-lab">'+label+'</div><div class="vs-side r"><span class="vs-val'+(b>a?' win':'')+'">'+b.toLocaleString('es-ES')+(suffix||'')+'</span></div></div>'; }
+ var rows=[['Nivel', levelFromXP(me.xp), levelFromXP(rv.xp)],['XP total', me.xp, rv.xp],['XP esta semana', me.wxp, rv.wxp||0],['Racha (días)', me.st, rv.st||0],['Entrenos', me.w, rv.w||0],['Volumen (series)', me.sets, rv.sets||0],['Minutos totales', me.min, rv.min||0],['Mejor 1RM', topRm(myMap), topRm(rvMap)]];
+ var wins=0, losses=0; rows.forEach(function(r){ if(r[1]>r[2]) wins++; else if(r[2]>r[1]) losses++; });
+ var html='<div class="vs-row" style="border-bottom:2px solid var(--line)"><div class="vs-side"><strong>'+esc(state.profile.name||'Tú')+' (tú)</strong></div><div class="vs-lab">Cara a cara</div><div class="vs-side r"><strong>'+esc(f.name)+'</strong></div></div>';
+ html+=rows.map(function(r){ return row(r[0], r[1], r[2], r[0]==='Mejor 1RM'?' kg':''); }).join('');
+ html+='<p style="margin-top:12px"><strong>Marcador: '+wins+' — '+losses+'</strong> '+(wins>losses?('Vas por delante de '+esc(f.name)+'. Que no te recorte.'):(losses>wins?(esc(f.name)+' va por delante. Toca entrenar.'):'Empate total. El próximo entreno desempata.'))+'</p>';
+ var seen={}, keys=[]; Object.keys(myMap).forEach(function(k){ seen[k]=1; keys.push(k); }); Object.keys(rvMap).forEach(function(k){ if(!seen[k]){ seen[k]=1; keys.push(k); } });
+ if(keys.length){ html+='<h3 style="margin-top:16px;font-size:1.05rem">Marcas por ejercicio (1RM estimado)</h3>'+keys.map(function(k){ return row(esc(k), myMap[k]||0, rvMap[k]||0, ' kg'); }).join(''); }
+ html+='<p class="small muted" style="margin-top:10px">Los datos de '+esc(f.name)+' son la foto que compartió en su enlace (ficha del '+fmtDate(rv.d||todayKey())+'). Si ha seguido entrenando, pídele un enlace nuevo y pégalo arriba para actualizar su ficha.</p>';
+ body.innerHTML=html; }
+function renderDuels(){ var sel=$('duelRival'); var rivals=snapFriends(); if(sel){ var cur=sel.value; sel.innerHTML=rivals.map(function(f){ return '<option value="'+f.id+'">'+esc(f.name)+'</option>'; }).join(''); if(cur) sel.value=cur; } var el=$('duelsList'); if(!el) return; var me=mySnapshot(); if(!state.duels.length){ el.innerHTML='<p class="muted">Sin duelos todavía. Lanza el primero contra un rival.</p>'; return; } el.innerHTML=state.duels.map(function(d){ var f=state.friends.filter(function(x){ return String(x.id)===String(d.rivalId); })[0]; var rv=f?f.snap:null; var a=snapMetric(me, d.metric); var b=rv?snapMetric(rv, d.metric):0; var status=!rv?'<span class="tag">Rival borrado</span>':(a>b?'<span class="tag ok">Vas ganando</span>':(b>a?'<span class="tag red">Vas perdiendo</span>':'<span class="tag gold">Empate</span>')); var claim=(rv&&a>b&&!d.claimed)?'<button type="button" class="btn btn-red btn-sm" data-claim-duel="'+d.id+'">Reclamar +20</button>':(d.claimed?'<span class="tag ok">Premio reclamado</span>':''); return '<div class="rank-row"><div style="flex:1"><strong>'+esc(DUEL_METRICS[d.metric]||d.metric)+' vs '+esc(d.rivalName)+'</strong><br /><span class="small muted">Tú: '+a.toLocaleString('es-ES')+' · '+esc(d.rivalName)+': '+b.toLocaleString('es-ES')+'</span></div>'+status+claim+'<button type="button" class="btn btn-ghost btn-sm" data-del-duel="'+d.id+'">Borrar</button></div>'; }).join(''); }
+
 /* ---------- RENDER ---------- */
 function render(){
  var lvl=levelFromXP(state.xp), streak=computeStreak();
@@ -1005,9 +1129,9 @@ function render(){
  $('sWorkouts').textContent=state.workouts.length;
  $('checkinBtn').disabled=!!(state.activity[todayKey()]||{}).checkin;
  $('checkinBtn').textContent=(state.activity[todayKey()]||{}).checkin?'Día de hoy ya sellado':'Sellar el día de hoy (+10 XP)';
- renderCalendar(); renderHistory(); renderMissions(); renderSkills(); renderBoss(); renderPRs(); renderAch(); renderShare(); renderLeague(); renderChallenges(); renderStats(); renderExercises(); renderMeals(); renderNotifs(); renderCalcResults();
+ renderCalendar(); renderHistory(); renderMissions(); renderSkills(); renderBoss(); renderPRs(); renderAch(); renderShare(); renderLeague(); renderAmigos(); renderChallenges(); renderStats(); renderExercises(); renderMeals(); renderNotifs(); renderCalcResults();
 }
-function renderLeague(){ var wk=mondayKey(); var myXp=state.weekXp[wk]||0; var tier=leagueTierFor(myXp); var el=$('leagueTier'); if(el) el.textContent='Liga '+tier; var lt=$('leagueTitle'); if(lt) lt.textContent='Liga '+tier+' — Semana actual'; $('lgMyXp').textContent=myXp; $('lgFriends').textContent=state.friends.length; var rows=state.friends.map(function(f){return {name:f.name, xp:f.xpWeek||0, me:false, id:f.id};}); rows.push({name:(state.profile.name||'Tú')+' (tú)', xp:myXp, me:true}); rows.sort(function(a,b){return b.xp-a.xp;}); var myPos=rows.findIndex(function(r){return r.me;})+1; $('lgPos').textContent=myPos+'º'; $('lgGap').textContent=rows.length?Math.max(0, rows[0].xp-myXp):0; $('rankingList').innerHTML=rows.map(function(r,i){ return '<div class="rank-row'+(r.me?' me':'')+'"><div class="rank-num'+(i<3?' top':'')+'">'+(i+1)+'</div><div style="flex:1"><strong>'+esc(r.name)+'</strong><br /><span class="small muted">'+(r.me?'Tu XP se actualiza solo al entrenar':'Rival')+'</span></div><span class="tag '+(i===0?'gold':'')+'">'+r.xp+' XP</span>'+(!r.me?'<button type="button" class="btn btn-ghost btn-sm" data-del-friend="'+r.id+'">Borrar</button>':'')+'</div>'; }).join('')||'<p class="muted">Sin rivales todavía.</p>'; }
+function renderLeague(){ var wk=mondayKey(); var myXp=state.weekXp[wk]||0; var tier=leagueTierFor(myXp); var el=$('leagueTier'); if(el) el.textContent='Liga '+tier; var lt=$('leagueTitle'); if(lt) lt.textContent='Liga '+tier+' — Semana actual'; $('lgMyXp').textContent=myXp; $('lgFriends').textContent=state.friends.length; var rows=state.friends.map(function(f){return {name:f.name, xp:f.xpWeek||0, me:false, id:f.id, snap:!!f.snap};}); rows.push({name:(state.profile.name||'Tú')+' (tú)', xp:myXp, me:true}); rows.sort(function(a,b){return b.xp-a.xp;}); var myPos=rows.findIndex(function(r){return r.me;})+1; $('lgPos').textContent=myPos+'º'; $('lgGap').textContent=rows.length?Math.max(0, rows[0].xp-myXp):0; $('rankingList').innerHTML=rows.map(function(r,i){ return '<div class="rank-row'+(r.me?' me':'')+'"><div class="rank-num'+(i<3?' top':'')+'">'+(i+1)+'</div><div style="flex:1"><strong>'+esc(r.name)+'</strong><br /><span class="small muted">'+(r.me?'Tu XP se actualiza solo al entrenar':(r.snap?'Rival por enlace · ver en Amigos y rivales':'Rival'))+'</span></div><span class="tag '+(i===0?'gold':'')+'">'+r.xp+' XP</span>'+(!r.me?'<button type="button" class="btn btn-ghost btn-sm" data-del-friend="'+r.id+'">Borrar</button>':'')+'</div>'; }).join('')||'<p class="muted">Sin rivales todavía.</p>'; }
 function renderChallenges(){ var pc=$('presetChallenges'); if(pc) pc.innerHTML=PRESET_CHALLENGES.map(function(ch){ var active=!!state.activeChallenges[ch.id]; var prog=active?challengeProgress(ch):0; var pct=Math.min(100, Math.round(100*prog/ch.target)); var claimed=!!state.challengeClaimed[ch.id+':'+(state.activeChallenges[ch.id]||'')]; var btn=!active?'<button type="button" class="btn btn-red btn-sm" data-accept-ch="'+ch.id+'">Aceptar reto</button>':(prog>=ch.target&&!claimed?'<button type="button" class="btn btn-red btn-sm" data-claim-ch="'+ch.id+'">Reclamar +'+ch.xp+' XP · +'+ch.coins+'</button>':(claimed?'<span class="tag ok">Completado</span>':'<span class="tag">En curso '+prog+'/'+ch.target+'</span>')); return '<article class="card"><h3>'+ch.t+'</h3><p class="small muted">Contra: '+ch.opp+'<br />'+ch.d+'</p><div class="progress-mini"><div style="width:'+pct+'%"></div></div>'+btn+'</article>'; }).join(''); var list=$('myChallengesList'); if(list){ var items=[]; PRESET_CHALLENGES.forEach(function(ch){ if(state.activeChallenges[ch.id]) items.push('<li><div><strong>'+ch.t+'</strong><br /><span class="small muted">'+challengeProgress(ch)+' / '+ch.target+'</span></div></li>'); }); state.customChallenges.forEach(function(ch){ var prog=challengeProgress({id:ch.id, metric:'custom'}); items.push('<li><div><strong>'+esc(ch.title)+'</strong><br /><span class="small muted">vs '+esc(ch.opponent)+' · '+prog+' / '+ch.target+' entrenos (14 días)</span></div>'+(prog>=ch.target?'<span class="tag ok">¡Ganado!</span>':'<span class="tag">Activo</span>')+'</li>'); }); list.innerHTML=items.length?items.join(''):'<li><span class="muted">Sin retos activos. Acepta uno arriba y empieza hoy.</span></li>'; } }
 function renderStats(){ var totalMin=state.workouts.reduce(function(a,w){return a+w.minutes;},0); var totalSets=state.workouts.reduce(function(a,w){return a+w.sets;},0); var kpis=[['Entrenos',state.workouts.length],['Minutos totales',totalMin],['Series totales',totalSets],['XP total',state.xp]]; $('statsKpis').innerHTML=kpis.map(function(k){return '<div class="card" style="text-align:center"><b style="font-family:Oswald,sans-serif;font-size:1.8rem">'+k[1].toLocaleString('es-ES')+'</b><br /><span class="small muted" style="text-transform:uppercase;font-weight:700">'+k[0]+'</span></div>';}).join(''); var html=''; var max=1; var days=[]; for(var i=13;i>=0;i--){ var d=new Date(); d.setDate(d.getDate()-i); var k=todayKey(d); var xpDay=state.workouts.filter(function(w){return w.date===k;}).reduce(function(a,w){return a+w.xp;},0); days.push({k:k,xp:xpDay,label:d.getDate()}); if(xpDay>max) max=xpDay; } html=days.map(function(d){ var h=Math.round(120*d.xp/max); return '<div class="bar-col"><span class="small" style="font-weight:700">'+(d.xp||'')+'</span><div class="bar" style="height:'+Math.max(4,h)+'px"></div><span class="small muted">'+d.label+'</span></div>'; }).join(''); $('chartXpDays').innerHTML=html; $('chartXpNote').textContent=state.workouts.length?'Mejor día: '+Math.max.apply(null,days.map(function(d){return d.xp;}))+' XP. La constancia gana a la intensidad suelta.':'Registra tu primer entreno para ver tu gráfica.'; var sess=['A','B','C','D']; $('chartSessions').innerHTML=sess.map(function(s){ var c=state.workouts.filter(function(w){return w.session===s;}).length; var pct=state.workouts.length?Math.round(100*c/state.workouts.length):0; return '<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><strong>Sesión '+s+'</strong><span>'+c+' entrenos · '+pct+'%</span></div><div class="progress-mini"><div style="width:'+pct+'%"></div></div></div>'; }).join(''); var wk=mondayKey(); var volWeek=state.workouts.filter(function(w){return mondayKey(parseKey(w.date))===wk;}).reduce(function(a,w){return a+w.sets;},0); $('chartVolume').innerHTML='<p><strong>'+volWeek+' series</strong> esta semana · <strong>'+totalSets+' series</strong> en total. Objetivo orientativo: progresar poco a poco sin disparar el volumen de golpe.</p>'; var lvl=levelFromXP(state.xp); var avgR=state.workouts.length?(state.workouts.reduce(function(a,w){return a+w.rpe;},0)/state.workouts.length).toFixed(1):'—'; var avgM=state.workouts.length?Math.round(totalMin/state.workouts.length):'—'; var bestW=Object.keys(state.weekXp).reduce(function(best,k){return (state.weekXp[k]>(state.weekXp[best]||0))?k:best;}, mondayKey()); $('stAvgRpe').textContent=avgR; $('stAvgMin').textContent=avgM; $('stBestWeek').textContent=bestW?(state.weekXp[bestW]||0)+' XP': '—'; if(lvl>=30){ $('levelProgressText').textContent='Nivel máximo alcanzado.'; $('levelProgressFill').style.width='100%'; } else { var cur=state.xp-cumXP(lvl), need=cumXP(lvl+1)-cumXP(lvl); $('levelProgressText').textContent='Nivel '+lvl+' → '+(lvl+1)+': te faltan '+(need-cur)+' XP.'; $('levelProgressFill').style.width=Math.round(100*cur/need)+'%'; } }
 function renderExercises(){ var q=($('exSearch')?$('exSearch').value.toLowerCase():''); var f=$('exFilter')?$('exFilter').value:''; var filtered=EXERCISES.filter(function(e){ return (!f||e[1]===f)&&(!q||e[0].toLowerCase().indexOf(q)!==-1); }); $('exCount').textContent=filtered.length+' ejercicios'; $('exerciseGrid').innerHTML=filtered.map(function(e){ return '<article class="card ex-card"><span class="tag red">'+e[1]+'</span> <span class="tag">'+e[2]+'</span> <span class="tag gold">'+e[3]+'</span><h3 style="margin-top:10px">'+e[0]+'</h3><p class="small muted"><strong>'+e[4]+'</strong> orientativo</p><details><summary style="font-weight:700;cursor:pointer">Ver técnica</summary><p class="small" style="margin-top:6px">'+e[5]+'</p></details><button type="button" class="btn btn-ghost btn-sm" style="margin-top:10px" data-use-ex="'+esc(e[0])+'">Usar en entreno de hoy</button></article>'; }).join('')||'<p class="muted">Sin resultados para esa búsqueda.</p>'; }
@@ -1072,7 +1196,7 @@ $('downloadCard').addEventListener('click', function(){ var cv=$('cardCanvas'), 
 
 /* data export / import / wipe */
 $('exportBtn').addEventListener('click', function(){ var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='dark-muscle-rpg-partida.json'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400); $('dataNote').textContent='Partida exportada. Guarda el archivo: es tu copia completa (acceso y portabilidad, arts. 15 y 20 RGPD).'; });
-$('importFile').addEventListener('change', function(){ var f=this.files&&this.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ try{ var p=JSON.parse(rd.result); if(!p||typeof p.xp!=='number'||!p.profile||!Array.isArray(p.workouts)) throw new Error('formato'); state=Object.assign(defaultState(), p); avatarSel=state.profile.avatar; $('fName').value=state.profile.name; $('fClass').value=state.profile.cls; renderAvatarChoices(); save(); render(); $('dataNote').textContent='Partida importada correctamente.'; toast('Partida importada'); }catch(e){ $('dataNote').textContent='Ese archivo no es una partida válida de DARK MUSCLE RPG. No se ha cambiado nada.'; } }; rd.readAsText(f); this.value=''; });
+$('importFile').addEventListener('change', function(){ var f=this.files&&this.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ try{ var p=JSON.parse(rd.result); if(!p||typeof p.xp!=='number'||!p.profile||!Array.isArray(p.workouts)) throw new Error('formato'); state=Object.assign(defaultState(), p); sanitizeFriends(); avatarSel=state.profile.avatar; $('fName').value=state.profile.name; $('fClass').value=state.profile.cls; renderAvatarChoices(); save(); render(); $('dataNote').textContent='Partida importada correctamente.'; toast('Partida importada'); }catch(e){ $('dataNote').textContent='Ese archivo no es una partida válida de DARK MUSCLE RPG. No se ha cambiado nada.'; } }; rd.readAsText(f); this.value=''; });
 $('wipeBtn').addEventListener('click', function(){ $('wipeModal').style.display='flex'; });
 $('wipeCancel').addEventListener('click', function(){ $('wipeModal').style.display='none'; });
 $('wipeConfirm').addEventListener('click', function(){ try{ localStorage.removeItem(SAVE_KEY); localStorage.removeItem(CONSENT_KEY); }catch(e){} consent=null; canSave=false; state=defaultState(); avatarSel='dumbbell'; $('fName').value=''; $('fClass').value='fuerza'; renderAvatarChoices(); $('wipeModal').style.display='none'; render(); showBanner(false); toast('Todos tus datos se han borrado de este dispositivo.'); });
@@ -1083,6 +1207,17 @@ var demoBtn=$('demoFriendsBtn'); if(demoBtn) demoBtn.addEventListener('click', f
 document.addEventListener('click', function(e){ var del=e.target.closest('[data-del-friend]'); if(del){ state.friends=state.friends.filter(function(f){return String(f.id)!==del.getAttribute('data-del-friend');}); save(); render(); } var acc=e.target.closest('[data-accept-ch]'); if(acc){ state.activeChallenges[acc.getAttribute('data-accept-ch')]=todayKey(); save(); render(); toast('Reto aceptado. ¡A por ello!'); } var cl=e.target.closest('[data-claim-ch]'); if(cl){ var id=cl.getAttribute('data-claim-ch'); var ch=PRESET_CHALLENGES.filter(function(x){return x.id===id;})[0]; if(ch){ state.challengeClaimed[id+':'+state.activeChallenges[id]]=true; addCoins(ch.coins); addXP(ch.xp); save(); render(); toast('Reto completado: +'+ch.xp+' XP'); } } var use=e.target.closest('[data-use-ex]'); if(use){ var note=$('wNote'); if(note){ note.value=('Hoy: '+use.getAttribute('data-use-ex')); } document.getElementById('entreno').scrollIntoView({behavior:'smooth'}); toast('Ejercicio añadido a la nota del entreno'); } });
 var ccForm=$('customChallengeForm'); if(ccForm) ccForm.addEventListener('submit', function(e){ e.preventDefault(); var ch={id:'custom'+Date.now(), title:$('ccTitle').value.trim(), opponent:$('ccOpponent').value.trim(), target:Math.max(1,+$('ccTarget').value||4)}; state.customChallenges.push(ch); state.activeChallenges[ch.id]=todayKey(); save(); render(); toast('Reto lanzado contra '+ch.opponent); });
 var closeLeague=$('closeLeagueBtn'); if(closeLeague) closeLeague.addEventListener('click', function(){ var wk=mondayKey(); if(state.leagueClosed[wk]){ toast('Esta semana ya está cerrada'); return; } var myXp=state.weekXp[wk]||0; var rows=state.friends.map(function(f){return f.xpWeek||0;}); rows.push(myXp); rows.sort(function(a,b){return b-a;}); var pos=rows.indexOf(myXp)+1; var prize=pos===1?50:(pos===2?30:(pos===3?15:0)); state.leagueClosed[wk]=true; if(prize) addCoins(prize); save(); render(); toast(prize?('Semana cerrada: puesto '+pos+'º · +'+prize+' monedas'):('Semana cerrada: puesto '+pos+'º. La próxima, a por el podio.')); });
+/* ---------- AMIGOS: EVENTOS ---------- */
+function copyTextToClip(txt, okMsg){ function done(){ toast(okMsg); } function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ toast('No se pudo copiar automáticamente: selecciona el texto del enlace y cópialo a mano.'); } document.body.removeChild(ta); } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, fallback); } else fallback(); }
+var copyLinkBtn=$('copyInviteLink'); if(copyLinkBtn) copyLinkBtn.addEventListener('click', function(){ copyTextToClip(inviteLink(), 'Enlace de invitación copiado. Compártelo con tu rival.'); });
+var copyCodeBtn=$('copyInviteCode'); if(copyCodeBtn) copyCodeBtn.addEventListener('click', function(){ copyTextToClip(encodeInvite(mySnapshot()), 'Código copiado. Tu amigo lo pega en «Añadir rival».'); });
+var rivalForm=$('rivalCodeForm'); if(rivalForm) rivalForm.addEventListener('submit', function(e){ e.preventDefault(); var snap=decodeInvite($('rivalCode').value); if(!snap){ $('rivalCodeNote').textContent='Ese texto no es un enlace ni un código válido de DARK MUSCLE RPG. Pide a tu amigo que te lo copie entero.'; return; } var f=addRivalFromSnap(snap); compareRivalId=f.id; $('rivalCode').value=''; $('rivalCodeNote').textContent=snap.n+' ya es tu rival: entra en tu liga y puedes compararte abajo.'; renderCompare(); document.getElementById('compareCard').scrollIntoView({behavior:'smooth'}); });
+var cmpSel=$('cmpRival'); if(cmpSel) cmpSel.addEventListener('change', function(){ compareRivalId=this.value; renderCompare(); });
+var duelForm=$('duelForm'); if(duelForm) duelForm.addEventListener('submit', function(e){ e.preventDefault(); var rid=$('duelRival').value; var f=state.friends.filter(function(x){ return String(x.id)===String(rid); })[0]; if(!f||!f.snap){ toast('Añade primero un rival con su enlace o código.'); return; } state.duels.push({id:Date.now(), rivalId:f.id, rivalName:f.name, metric:$('duelMetric').value, claimed:false, created:todayKey()}); save(); render(); toast('Duelo lanzado contra '+f.name); });
+document.addEventListener('click', function(e){ var cmp=e.target.closest('[data-cmp-rival]'); if(cmp){ compareRivalId=cmp.getAttribute('data-cmp-rival'); renderCompare(); document.getElementById('compareCard').scrollIntoView({behavior:'smooth'}); return; } var cd=e.target.closest('[data-claim-duel]'); if(cd){ var d=state.duels.filter(function(x){ return String(x.id)===cd.getAttribute('data-claim-duel'); })[0]; if(d&&!d.claimed){ d.claimed=true; addCoins(20); save(); render(); toast('Duelo ganado: +20 monedas de hierro'); } return; } var dd=e.target.closest('[data-del-duel]'); if(dd){ state.duels=state.duels.filter(function(x){ return String(x.id)!==dd.getAttribute('data-del-duel'); }); save(); render(); } });
+function clearInviteHash(){ if((window.location.hash||'').indexOf('invita=')>-1){ try{ history.replaceState(null,'',window.location.pathname+window.location.search+'#amigos'); }catch(e){} } }
+var invAdd=$('invAddBtn'); if(invAdd) invAdd.addEventListener('click', function(){ if(!pendingInvite) return; var f=addRivalFromSnap(pendingInvite); compareRivalId=f.id; clearInviteHash(); document.getElementById('amigos').scrollIntoView({behavior:'smooth'}); });
+var invDis=$('invDismissBtn'); if(invDis) invDis.addEventListener('click', function(){ inviteDismissed=true; clearInviteHash(); renderAmigos(); });
 var exSearch=$('exSearch'); if(exSearch) exSearch.addEventListener('input', renderExercises); var exFilter=$('exFilter'); if(exFilter) exFilter.addEventListener('change', renderExercises);
 document.addEventListener('click', function(e){ var g=e.target.closest('.meal-goal'); if(g){ state.mealGoal=g.getAttribute('data-goal'); if(state.mealGoal==='volumen') state.kcalTarget=Math.max(state.kcalTarget||2800, 2800); if(state.mealGoal==='definicion') state.kcalTarget=Math.min(state.kcalTarget||2400, 2400); save(); renderMeals(); } });
 /* timer */
