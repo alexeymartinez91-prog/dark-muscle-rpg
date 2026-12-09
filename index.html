@@ -55,15 +55,43 @@ img{max-width:100%}
 .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
 .btn-sm{min-height:40px;padding:6px 14px;font-size:.95rem}
 
-/* ---------- NAV ---------- */
-.topnav{position:sticky;top:0;z-index:40;background:var(--panel);border-bottom:1px solid var(--line)}
-.topnav .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
-.topnav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.98rem}
-.topnav a:hover{background:var(--panel2)}
+/* ---------- SIDEBAR NAV ---------- */
+:root{--sidebar-w:272px}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);z-index:100;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 18px 10px}
+.sidebar-head .disp{font-size:1.05rem;letter-spacing:.08em}
+.sidebar-head .disp span{color:var(--red)}
+.sidebar-close{display:none;width:44px;height:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;color:var(--ink);align-items:center;justify-content:center;padding:0}
+.sidebar-close svg{width:20px;height:20px}
+.sidebar-links{padding:2px 12px calc(18px + var(--bottom-pad));display:flex;flex-direction:column;gap:2px}
+.sidebar-group{margin:14px 6px 6px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.sidebar-group:first-child{margin-top:4px}
+.sidebar a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.99rem;border-left:3px solid transparent}
+.sidebar a:hover{background:var(--panel2)}
+.sidebar a.active{background:var(--panel2);border-left-color:var(--red);color:var(--red)}
+.sidebar-toggle{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:101;display:none;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:.98rem;box-shadow:var(--shadow)}
+.sidebar-toggle svg{width:20px;height:20px;flex:0 0 auto}
+.sidebar-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;display:none}
+body.sidebar-open .sidebar-backdrop{display:block}
+@media (min-width:1025px){
+  body{padding-left:var(--sidebar-w)}
+}
+@keyframes sidebar-in{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@media (max-width:1024px){
+  .sidebar{display:none;width:min(84vw,300px)}
+  body.sidebar-open .sidebar{display:flex;animation:sidebar-in .25s ease;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  .sidebar-close{display:inline-flex}
+  .sidebar-toggle{display:inline-flex}
+  .hero-inner{padding-top:78px}
+}
+@media print{
+  .sidebar,.sidebar-toggle,.sidebar-backdrop{display:none!important}
+  body{padding-left:0}
+}
 
 /* ---------- LAYOUT ---------- */
 main{padding:26px 0 10px}
-section{margin:0 0 34px;scroll-margin-top:70px}
+section{margin:0 0 34px;scroll-margin-top:16px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .sec-head h2{font-size:1.7rem}
 .sec-head p{color:var(--muted);margin:4px 0 0;max-width:44rem}
@@ -157,13 +185,13 @@ th{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mu
 .legal ul{padding-left:20px}
 
 /* toast / modal */
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + var(--bottom-pad));z-index:90;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);max-width:min(92vw,480px);text-align:center;display:none}
-.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + var(--bottom-pad));z-index:130;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);max-width:min(92vw,480px);text-align:center;display:none}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:120;display:none;align-items:center;justify-content:center;padding:16px}
 .modal{background:var(--panel);color:var(--ink);border-radius:18px;max-width:480px;width:100%;padding:26px;text-align:center;box-shadow:var(--shadow)}
 .modal .big{font-family:"Oswald",sans-serif;font-size:2.2rem;text-transform:uppercase}
 
 /* cookie banner */
-#cookiebar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--panel);border-top:2px solid var(--red);box-shadow:0 -8px 30px rgba(0,0,0,.25);padding:16px 16px calc(16px + var(--bottom-pad));display:none}
+#cookiebar{position:fixed;left:0;right:0;bottom:0;z-index:110;background:var(--panel);border-top:2px solid var(--red);box-shadow:0 -8px 30px rgba(0,0,0,.25);padding:16px 16px calc(16px + var(--bottom-pad));display:none}
 #cookiebar .inner{max-width:1140px;margin:0 auto}
 #cookiebar p{margin:6px 0 12px}
 .cookie-btns{display:flex;flex-wrap:wrap;gap:10px}
@@ -250,23 +278,38 @@ button.linklike{background:none;border:none;padding:6px 4px;text-decoration:unde
   </div>
 </header>
 
-<nav class="topnav" aria-label="Secciones del juego">
-  <div class="wrap">
+<button type="button" class="sidebar-toggle" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  Menú
+</button>
+<div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+<nav class="sidebar" id="sidebar" aria-label="Secciones del juego">
+  <div class="sidebar-head">
+    <span class="disp">Menú <span>· RPG</span></span>
+    <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Cerrar el menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sidebar-links">
+    <p class="sidebar-group">Juego</p>
     <a href="#personaje">Personaje</a>
     <a href="#entreno">Entreno</a>
-    <a href="#liga">Liga</a>
-    <a href="#retos">Retos</a>
-    <a href="#stats">Estadísticas</a>
     <a href="#misiones">Misiones</a>
     <a href="#habilidades">Habilidades</a>
     <a href="#jefe">Jefe semanal</a>
+    <a href="#logros">Logros</a>
+    <a href="#tarjeta">Tarjeta</a>
+    <p class="sidebar-group">Progreso</p>
+    <a href="#liga">Liga</a>
+    <a href="#retos">Retos</a>
+    <a href="#stats">Estadísticas</a>
     <a href="#marcas">Marcas</a>
+    <a href="#avisos">Avisos racha</a>
+    <p class="sidebar-group">Herramientas</p>
     <a href="#biblioteca">Ejercicios</a>
     <a href="#comidas">Comidas</a>
     <a href="#herramientas">Herramientas</a>
-    <a href="#avisos">Avisos racha</a>
-    <a href="#logros">Logros</a>
-    <a href="#tarjeta">Tarjeta</a>
+    <p class="sidebar-group">Tu cuenta e info</p>
     <a href="#datos">Tus datos</a>
     <a href="#privacidad">Privacidad</a>
     <a href="#cookies">Cookies</a>
@@ -1065,6 +1108,41 @@ $('reconfigCookies').addEventListener('click', function(){ showBanner(true); $('
 
 render();
 if(!consent) showBanner(false);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var toggle=document.getElementById('sidebarToggle');
+var closeBtn=document.getElementById('sidebarClose');
+var backdrop=document.getElementById('sidebarBackdrop');
+var sidebar=document.getElementById('sidebar');
+if(!toggle||!sidebar) return;
+function isDrawer(){ return window.matchMedia('(max-width: 1024px)').matches; }
+function setOpen(open){
+  if(open && !isDrawer()) open=false;
+  document.body.classList.toggle('sidebar-open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+}
+toggle.addEventListener('click', function(){ setOpen(!document.body.classList.contains('sidebar-open')); });
+if(closeBtn) closeBtn.addEventListener('click', function(){ setOpen(false); toggle.focus(); });
+if(backdrop) backdrop.addEventListener('click', function(){ setOpen(false); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') setOpen(false); });
+sidebar.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+window.addEventListener('resize', function(){ if(!isDrawer()) setOpen(false); });
+/* Resaltar la sección visible en la barra lateral */
+var links=Array.prototype.slice.call(sidebar.querySelectorAll('a[href^="#"]'));
+var map={};
+links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+function setActive(id){ links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+id); }); }
+if('IntersectionObserver' in window){
+  var seen={};
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ seen[en.target.id]=en.isIntersecting; });
+    for(var i=0;i<links.length;i++){ var id=links[i].getAttribute('href').slice(1); if(seen[id]){ setActive(id); break; } }
+  }, {rootMargin:'-30% 0px -60% 0px'});
+  links.forEach(function(a){ var el=document.getElementById(a.getAttribute('href').slice(1)); if(el) io.observe(el); });
+}
 })();
 </script>
 </body>
