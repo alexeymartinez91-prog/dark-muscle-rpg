@@ -174,6 +174,32 @@ th{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mu
 .switch[aria-checked="true"]::after{left:28px;background:#fff}
 .switch:disabled{opacity:.55;cursor:not-allowed}
 
+/* league / challenges / stats / tools */
+.league-hero{background:#0d0d10;color:#fff;border-radius:16px;padding:18px;border:1px solid #333}
+.league-hero h3{color:#fff}
+.rank-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.rank-row:last-child{border-bottom:none}
+.rank-num{width:38px;height:38px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:700;flex:0 0 auto}
+.rank-num.top{background:var(--red);color:#fff}
+.rank-row.me{background:var(--gold-bg);border-radius:12px;padding-left:8px;padding-right:8px}
+.chart-box{background:var(--panel2);border-radius:12px;padding:14px}
+.bar-wrap{display:flex;align-items:flex-end;gap:6px;height:140px;margin-top:12px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bar{width:100%;max-width:34px;background:var(--red);border-radius:6px 6px 0 0;min-height:4px}
+.timer-ring{width:210px;height:210px;margin:0 auto;position:relative}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer-center b{font-family:Oswald,sans-serif;font-size:2.6rem;line-height:1}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.preset{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:700}
+.preset.active{background:var(--red);color:#fff;border-color:var(--red)}
+.ex-card details{margin-top:8px}
+.meal{border:1px solid var(--line);border-radius:12px;padding:14px}
+.meal b{font-family:Oswald,sans-serif;text-transform:uppercase}
+.notif{border-radius:12px;padding:14px;border:1px solid var(--line);display:flex;gap:12px}
+.notif.urgent{background:#fff1f2;border-color:#fecdd3}
+.notif.good{background:var(--ok-bg);border-color:var(--ok)}
+@media(prefers-color-scheme:dark){.notif.urgent{background:#2b0f14;border-color:#7f1d1d}}
 footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 calc(26px + var(--bottom-pad))}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 footer a,footer button.linklike{color:var(--ink);font-weight:600}
@@ -228,10 +254,17 @@ button.linklike{background:none;border:none;padding:6px 4px;text-decoration:unde
   <div class="wrap">
     <a href="#personaje">Personaje</a>
     <a href="#entreno">Entreno</a>
+    <a href="#liga">Liga</a>
+    <a href="#retos">Retos</a>
+    <a href="#stats">Estadísticas</a>
     <a href="#misiones">Misiones</a>
     <a href="#habilidades">Habilidades</a>
     <a href="#jefe">Jefe semanal</a>
     <a href="#marcas">Marcas</a>
+    <a href="#biblioteca">Ejercicios</a>
+    <a href="#comidas">Comidas</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#avisos">Avisos racha</a>
     <a href="#logros">Logros</a>
     <a href="#tarjeta">Tarjeta</a>
     <a href="#datos">Tus datos</a>
@@ -334,6 +367,73 @@ button.linklike{background:none;border:none;padding:6px 4px;text-decoration:unde
     </div>
   </section>
 
+  <!-- LIGA Y RANKING -->
+  <section id="liga" aria-labelledby="h-liga">
+    <div class="sec-head"><div><h2 id="h-liga">Liga y ranking con amigos</h2><p>Compite cada semana por XP. Añade a tus amigos con el XP semanal que lleven (lo ves en su tarjeta) y la tabla se ordena sola. Sin cuentas ni servidores: todo queda en tu dispositivo.</p></div><span class="tag red" id="leagueTier">Liga Bronce</span></div>
+    <div class="grid g2">
+      <div class="league-hero">
+        <h3 id="leagueTitle">Liga Bronce — Semana actual</h3>
+        <p style="color:#c9c9cf" id="leagueDesc">Gana 200 XP esta semana para subir a Plata, 400 para Oro y 700 para Diamante.</p>
+        <div class="statrow" style="margin-top:12px">
+          <div class="stat" style="background:#1d1d21;color:#fff"><b id="lgMyXp">0</b><span style="color:#a7a7b0">Tu XP semana</span></div>
+          <div class="stat" style="background:#1d1d21;color:#fff"><b id="lgPos">—</b><span style="color:#a7a7b0">Tu puesto</span></div>
+          <div class="stat" style="background:#1d1d21;color:#fff"><b id="lgGap">0</b><span style="color:#a7a7b0">XP al 1.º</span></div>
+          <div class="stat" style="background:#1d1d21;color:#fff"><b id="lgFriends">0</b><span style="color:#a7a7b0">Rivales</span></div>
+        </div>
+        <p class="small" style="color:#a7a7b0;margin-top:12px">🏆 Top 3 al cerrar el lunes: +50 monedas al 1.º, +30 al 2.º y +15 al 3.º si reclamas desde aquí tras cambiar de semana (control manual, tú decides cuándo cerrar).</p>
+        <button type="button" class="btn btn-red btn-sm" id="closeLeagueBtn">Cerrar semana y repartir premios</button>
+      </div>
+      <div class="card">
+        <h3>Clasificación semanal</h3>
+        <div id="rankingList"></div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0" />
+        <h3>Añadir rival / amigo</h3>
+        <form id="friendForm">
+          <div class="formgrid">
+            <label class="f"><span>Nombre</span><input type="text" id="frName" maxlength="24" placeholder="Ej.: Marcos" required /></label>
+            <label class="f"><span>XP esta semana</span><input type="number" id="frXp" min="0" max="99999" value="120" required /></label>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-red btn-sm" type="submit">Añadir al ranking</button><button class="btn btn-ghost btn-sm" type="button" id="demoFriendsBtn">Añadir 4 rivales de ejemplo</button></div>
+          <p class="small muted" style="margin-top:8px">Los rivales de ejemplo son genéricos para que veas cómo funciona. Edita su XP cuando quieras o bórralos.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- RETOS -->
+  <section id="retos" aria-labelledby="h-retos">
+    <div class="sec-head"><div><h2 id="h-retos">Retos entre usuarios</h2><p>Retos cara a cara: elige un rival de tu liga, acepta un desafío y la web mide tu progreso con tus entrenos reales. También puedes crear tu propio reto.</p></div></div>
+    <div class="grid g2" id="presetChallenges"></div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h3>Crear reto personalizado</h3>
+        <form id="customChallengeForm">
+          <label class="f"><span>Título del reto</span><input type="text" id="ccTitle" maxlength="60" placeholder="Ej.: Quien haga más entrenos en 7 días" required /></label>
+          <div class="formgrid">
+            <label class="f"><span>Rival</span><input type="text" id="ccOpponent" maxlength="24" placeholder="Nombre del amigo" required /></label>
+            <label class="f"><span>Meta (entrenos)</span><input type="number" id="ccTarget" min="1" max="30" value="4" required /></label>
+          </div>
+          <button class="btn btn-red" type="submit" style="width:100%">Lanzar reto (+10 monedas si lo completas)</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Mis retos activos</h3>
+        <ul class="clean" id="myChallengesList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTADISTICAS -->
+  <section id="stats" aria-labelledby="h-stats">
+    <div class="sec-head"><div><h2 id="h-stats">Estadísticas y gráficos de progreso</h2><p>Todo calculado de tus entrenos guardados. Si aún no hay datos, entrena hoy y los gráficos cobran vida.</p></div></div>
+    <div class="grid g4" id="statsKpis"></div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>XP por día — últimos 14 días</h3><div class="chart-box"><div class="bar-wrap" id="chartXpDays"></div><p class="small muted" id="chartXpNote" style="margin-top:10px"></p></div></div>
+      <div class="card"><h3>Entrenos por sesión (A–D)</h3><div id="chartSessions"></div><h3 style="margin-top:18px">Volumen semanal</h3><div id="chartVolume"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Progreso de nivel</h3><p class="small muted" id="levelProgressText"></p><div class="xpbar"><div id="levelProgressFill"></div></div><div class="grid g3" style="margin-top:14px"><div class="stat"><b id="stAvgRpe">—</b><span>RPE medio</span></div><div class="stat"><b id="stAvgMin">—</b><span>Min / entreno</span></div><div class="stat"><b id="stBestWeek">—</b><span>Mejor semana (XP)</span></div></div></div>
+  </section>
+
   <!-- MISIONES -->
   <section id="misiones" aria-labelledby="h-misiones">
     <div class="sec-head"><div><h2 id="h-misiones">Misiones</h2><p>Tres misiones nuevas cada día y cuatro objetivos cada semana. Se renuevan solas: si un día no reclamas, esa recompensa se pierde.</p></div>
@@ -389,6 +489,71 @@ button.linklike{background:none;border:none;padding:6px 4px;text-decoration:unde
       <div class="card">
         <h3>Tu sala de trofeos</h3>
         <ul class="clean" id="prList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIBLIOTECA -->
+  <section id="biblioteca" aria-labelledby="h-biblio">
+    <div class="sec-head"><div><h2 id="h-biblio">Biblioteca de ejercicios</h2><p>24 ejercicios con grupo muscular, material, nivel y técnica en 3 pasos. Busca o filtra y úsala para montar tu sesión libre.</p></div></div>
+    <div class="card" style="margin-bottom:14px"><div class="formgrid"><label class="f"><span>Buscar</span><input type="text" id="exSearch" placeholder="Ej.: sentadilla, remo, banca…" /></label><label class="f"><span>Grupo muscular</span><select id="exFilter"><option value="">Todos</option><option>Pecho</option><option>Espalda</option><option>Pierna</option><option>Hombro</option><option>Brazos</option><option>Core</option></select></label></div><p class="small muted" id="exCount"></p></div>
+    <div class="grid g3" id="exerciseGrid"></div>
+  </section>
+
+  <!-- COMIDAS -->
+  <section id="comidas" aria-labelledby="h-comidas">
+    <div class="sec-head"><div><h2 id="h-comidas">Plan de comidas</h2><p>Planes orientativos por objetivo, ligados a tu calculadora de calorías. No es una dieta médica: ajusta cantidades a tu hambre, tu entreno y, si tienes alguna condición, a tu profesional sanitario.</p></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" role="group" aria-label="Objetivo del plan">
+      <button type="button" class="preset meal-goal active" data-goal="volumen">Volumen</button>
+      <button type="button" class="preset meal-goal" data-goal="mantenimiento">Mantenimiento</button>
+      <button type="button" class="preset meal-goal" data-goal="definicion">Definición</button>
+    </div>
+    <div class="card" style="margin-bottom:14px"><h3 id="mealPlanTitle">Plan Volumen</h3><p id="mealPlanIntro" class="muted"></p><div class="grid g3" style="margin-top:12px"><div class="stat"><b id="mealKcal">—</b><span>kcal objetivo</span></div><div class="stat"><b id="mealProt">—</b><span>Proteína / día</span></div><div class="stat"><b id="mealMeals">5</b><span>Comidas / día</span></div></div><p class="small muted" style="margin-top:10px">Usa la calculadora de calorías de Herramientas para fijar tu kcal exactas: el plan se actualiza con ese número. Proteína orientativa: 2 g por kg de peso corporal.</p></div>
+    <div class="grid g2" id="mealGrid"></div>
+    <div class="card" style="margin-top:14px"><h3>Lista de la compra base</h3><p>Huevos · pollo o pavo · ternera magra · atún · yogur griego / skyr · avena · arroz · patata · pan integral · aguacate · aceite de oliva · frutos secos · verduras variadas · fruta · leche o bebida vegetal enriquecida.</p><p class="small muted">Hidrátate, duerme 7–9 h y reparte la proteína en 3–5 comidas. Si un alimento no te sienta bien, cámbialo por otro del mismo grupo.</p></div>
+  </section>
+
+  <!-- HERRAMIENTAS -->
+  <section id="herramientas" aria-labelledby="h-tools">
+    <div class="sec-head"><div><h2 id="h-tools">Herramientas de entreno</h2><p>Temporizador de descanso, calculadora de 1RM y calculadora de calorías y macros, todo en un sitio.</p></div></div>
+    <div class="grid g3">
+      <div class="card" style="text-align:center">
+        <h3>⏱ Temporizador de descanso</h3>
+        <div class="timer-ring"><svg width="210" height="210" viewBox="0 0 210 210"><circle cx="105" cy="105" r="92" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="timerCircle" cx="105" cy="105" r="92" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="0"/></svg><div class="timer-center"><b id="timerDisplay">01:30</b><span class="small muted" id="timerStatus">Listo</span></div></div>
+        <div class="preset-row" style="margin:14px 0"><button type="button" class="preset rest-preset" data-sec="60">60s</button><button type="button" class="preset rest-preset active" data-sec="90">90s</button><button type="button" class="preset rest-preset" data-sec="120">2 min</button><button type="button" class="preset rest-preset" data-sec="180">3 min</button><button type="button" class="preset rest-preset" data-sec="300">5 min</button></div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn btn-red btn-sm" id="timerStart">Iniciar</button><button type="button" class="btn btn-ghost btn-sm" id="timerPause">Pausa</button><button type="button" class="btn btn-ghost btn-sm" id="timerReset">Reiniciar</button></div>
+        <p class="small muted" style="margin-top:10px">Al terminar suena un pitido y vibra si tu móvil lo permite. Descanso orientativo: 2–3 min en básicos pesados, 60–90s en accesorios.</p>
+      </div>
+      <div class="card">
+        <h3>🏋 Calculadora de 1RM</h3>
+        <form id="rmCalcForm"><div class="formgrid"><label class="f"><span>Kilos</span><input type="number" id="rmKg" value="100" min="1" max="600" step="0.5" required /></label><label class="f"><span>Reps</span><input type="number" id="rmReps" value="5" min="1" max="20" required /></label></div><button class="btn btn-red" style="width:100%" type="submit">Calcular 1RM</button></form>
+        <div id="rmResult" style="margin-top:14px"></div>
+      </div>
+      <div class="card">
+        <h3>🔥 Calorías y macros</h3>
+        <form id="kcalForm">
+          <div class="formgrid"><label class="f"><span>Sexo</span><select id="kSex"><option value="m">Hombre</option><option value="f">Mujer</option></select></label><label class="f"><span>Edad</span><input type="number" id="kAge" value="21" min="14" max="90" required /></label></div>
+          <div class="formgrid"><label class="f"><span>Peso (kg)</span><input type="number" id="kWeight" value="80" min="35" max="250" step="0.5" required /></label><label class="f"><span>Altura (cm)</span><input type="number" id="kHeight" value="178" min="130" max="230" required /></label></div>
+          <label class="f"><span>Actividad</span><select id="kAct"><option value="1.2">Sedentario (1,2)</option><option value="1.375">Ligero 1–3 días (1,375)</option><option value="1.55" selected>Moderado 3–5 días (1,55)</option><option value="1.725">Intenso 6–7 días (1,725)</option><option value="1.9">Muy intenso (1,9)</option></select></label>
+          <label class="f"><span>Objetivo</span><select id="kGoal"><option value="volumen">Volumen (+300 kcal)</option><option value="mantenimiento" selected>Mantenimiento</option><option value="definicion">Definición (−400 kcal)</option></select></label>
+          <button class="btn btn-red" style="width:100%" type="submit">Calcular (Mifflin-St Jeor)</button>
+        </form>
+        <div id="kcalResult" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVISOS RACHA -->
+  <section id="avisos" aria-labelledby="h-avisos">
+    <div class="sec-head"><div><h2 id="h-avisos">Notificaciones de racha</h2><p>Tu centro de avisos dentro de la web: estado de la racha, riesgo de perderla y recordatorios. Puedes activar también el aviso del navegador en este dispositivo.</p></div><span class="tag" id="notifState">Avisos web: activos</span></div>
+    <div class="grid g2">
+      <div id="notifList" style="display:grid;gap:12px"></div>
+      <div class="card">
+        <h3>Configurar recordatorios</h3>
+        <label class="f"><span>Hora del recordatorio diario</span><input type="text" id="notifTime" value="18:00" placeholder="18:00" maxlength="5" /></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-red btn-sm" id="saveNotifBtn">Guardar hora</button><button type="button" class="btn btn-ghost btn-sm" id="enableBrowserNotif">Activar aviso del navegador</button><button type="button" class="btn btn-ghost btn-sm" id="testNotifBtn">Probar aviso ahora</button></div>
+        <p class="small muted" style="margin-top:10px">La web abierta te avisa aquí al instante. El aviso del navegador solo funciona si das permiso y tu navegador lo permite en esta página; no es un recordatorio en segundo plano cuando la web está cerrada. Si tu racha está en riesgo, lo verás en rojo nada más entrar.</p>
+        <div class="warnbox" style="margin-top:12px" id="streakRiskBox">Comprobando tu racha…</div>
       </div>
     </div>
   </section>
@@ -639,7 +804,48 @@ function titleFor(l){ if(l>=30) return 'Leyenda Dark Muscle'; if(l>=25) return '
 
 function defaultState(){ return { profile:{name:'', cls:'fuerza', avatar:'dumbbell'}, xp:0, coins:0, skillPoints:0,
  skills:{fuerza:0,hipertrofia:0,disciplina:0,nutricion:0,descanso:0}, workouts:[], prs:[], activity:{},
- daily:{}, weekly:{}, weekXp:{}, ach:[], bossClaimed:{}, lastStreakValue:0, warnedFor:'' }; }
+ daily:{}, weekly:{}, weekXp:{}, ach:[], bossClaimed:{}, lastStreakValue:0, warnedFor:'',
+ friends:[], customChallenges:[], activeChallenges:{}, challengeClaimed:{}, leagueClosed:{}, kcalTarget:2800, mealGoal:'volumen', notifTime:'18:00', weightKg:80 }; }
+
+var EXERCISES=[
+ ['Press de banca','Pecho','Barra','Intermedio','3×6-10','Túmbate, pies firmes, baja la barra al pecho con control y empuja sin rebotar.'],
+ ['Press inclinado con mancuernas','Pecho','Mancuernas','Intermedio','3×8-12','Banco a 30°, baja las mancuernas a la altura del pecho alto y junta arriba sin chocarlas.'],
+ ['Fondos en paralelas','Pecho','Peso corporal','Avanzado','3×8-15','Inclina el torso, baja hasta 90° de codo y sube bloqueando sin encoger hombros.'],
+ ['Cruces en polea','Pecho','Polea','Principiante','3×12-15','Brazos semiflexionados, junta las manos delante del pecho apretando 1 segundo.'],
+ ['Dominadas','Espalda','Peso corporal','Avanzado','4×5-10','Agarre prono, pecho a la barra, baja completo sin balanceo.'],
+ ['Remo con barra','Espalda','Barra','Intermedio','4×6-10','Torso a 45°, barra a la cadera baja, espalda neutra y sin tirones.'],
+ ['Jalón al pecho','Espalda','Polea','Principiante','3×10-12','Barra al pecho alto, codos abajo y atrás, sin echarte hacia atrás.'],
+ ['Remo en polea baja','Espalda','Polea','Principiante','3×10-12','Pecho fuera, lleva el agarre al abdomen y aprieta omóplatos.'],
+ ['Sentadilla','Pierna','Barra','Intermedio','4×5-8','Pies al ancho de hombros, baja rompiendo la paralela y sube empujando el suelo.'],
+ ['Prensa de piernas','Pierna','Máquina','Principiante','3×10-15','Pies altos para glúteo o medios para cuádriceps, sin bloquear rodillas.'],
+ ['Peso muerto rumano','Pierna','Barra','Intermedio','3×8-10','Bisagra de cadera, barra pegada a las piernas, espalda neutra.'],
+ ['Zancadas','Pierna','Mancuernas','Principiante','3×10 por pierna','Paso largo, torso recto, rodilla alineada con el pie.'],
+ ['Curl femoral tumbado','Pierna','Máquina','Principiante','3×12-15','Flexiona llevando talones al glúteo, sin despegar la cadera.'],
+ ['Elevación de gemelos','Pierna','Máquina','Principiante','4×12-20','Rango completo, pausa arriba y abajo, sin rebotes.'],
+ ['Press militar','Hombro','Barra','Intermedio','4×6-10','De pie, glúteo apretado, barra sobre la frente hasta bloquear arriba.'],
+ ['Elevaciones laterales','Hombro','Mancuernas','Principiante','3×12-20','Sube hasta la altura del hombro, codos ligeramente flexionados.'],
+ ['Pájaros / face pull','Hombro','Polea','Principiante','3×15-20','Tira hacia la cara con rotación externa, omóplatos juntos.'],
+ ['Curl con barra','Brazos','Barra','Principiante','3×8-12','Codos fijos, sin balanceo, baja completo.'],
+ ['Curl martillo','Brazos','Mancuernas','Principiante','3×10-12','Agarre neutro, trabaja bíceps y braquiorradial.'],
+ ['Press francés','Brazos','Barra Z','Intermedio','3×10-12','Barra a la frente, codos cerrados, extiende sin abrirlos.'],
+ ['Fondos entre bancos / polea tríceps','Brazos','Polea','Principiante','3×12-15','Codo fijo junto al cuerpo, extensión completa.'],
+ ['Plancha','Core','Peso corporal','Principiante','3×45s','Cuerpo en línea, glúteo y abdomen firmes, respira.'],
+ ['Crunch en polea','Core','Polea','Intermedio','3×12-15','Flexiona el tronco desde las costillas, no tires del cuello.'],
+ ['Rueda abdominal','Core','Rueda','Avanzado','3×8-12','Rueda lejos con control, cadera neutra, vuelve sin arquear la lumbar.']
+];
+var MEAL_PLANS={
+ volumen:{title:'Plan Volumen', intro:'Superávit ligero para ganar músculo minimizando grasa. Come sin forzar hasta atiborrarte: reparte y sé constante.', meals:[['Desayuno','Avena con leche, plátano, nueces y yogur griego','~750 kcal · P 35g'],['Media mañana','Bocadillo de tortilla o atún + fruta','~450 kcal · P 25g'],['Comida','Arroz, pollo a la plancha, verduras y aceite de oliva','~850 kcal · P 50g'],['Pre-entreno','Tostada con crema de cacahuete + café','~350 kcal · P 12g'],['Post-entreno / Cena','Pasta o patata, ternera o huevos, ensalada','~800 kcal · P 45g'],['Antes de dormir','Skyr o queso fresco batido con miel','~250 kcal · P 20g']]},
+ mantenimiento:{title:'Plan Mantenimiento', intro:'Mantén tu peso rindiendo al máximo: proteína alta, verduras en cada comida y carbohidratos según entrenes.', meals:[['Desayuno','Huevos revueltos, pan integral y fruta','~550 kcal · P 30g'],['Media mañana','Yogur griego con avena','~300 kcal · P 20g'],['Comida','Pescado o pollo, arroz/quinoa y verduras','~700 kcal · P 45g'],['Merienda','Fruta + puñado de frutos secos','~250 kcal · P 6g'],['Cena','Tortilla o tofu, ensalada completa y pan','~600 kcal · P 35g']]},
+ definicion:{title:'Plan Definición', intro:'Déficit moderado sin pasar hambre: proteína alta, mucho volumen de verdura y carbohidratos alrededor del entreno.', meals:[['Desayuno','Tortilla de claras + 1 huevo, pan integral y fruta','~400 kcal · P 32g'],['Media mañana','Skyr 0% con canela','~150 kcal · P 17g'],['Comida','Pechuga o pescado blanco, patata cocida y mucha verdura','~550 kcal · P 50g'],['Pre-entreno','Café + plátano pequeño','~120 kcal · P 2g'],['Cena','Ensalada grande con atún/huevo o tofu y aguacate pequeño','~450 kcal · P 40g']]}
+};
+var PRESET_CHALLENGES=[
+ {id:'ch1', t:'Duelo de constancia', opp:'Tu rival de liga', d:'Registra 4 entrenos en 7 días desde que aceptas.', target:4, metric:'workouts7', xp:60, coins:30},
+ {id:'ch2', t:'Sprint de XP', opp:'Toda la liga', d:'Gana 400 XP en 7 días desde que aceptas.', target:400, metric:'xp7', xp:80, coins:40},
+ {id:'ch3', t:'Cazador de marcas', opp:'Tu rival de liga', d:'Registra 2 marcas personales en 14 días.', target:2, metric:'prs14', xp:70, coins:35},
+ {id:'ch4', t:'Sin días en blanco', opp:'Toda la liga', d:'Sella 6 días (entreno o check-in) en 7 días.', target:6, metric:'days7', xp:90, coins:45}
+];
+function leagueTierFor(xp){ if(xp>=700) return 'Diamante'; if(xp>=400) return 'Oro'; if(xp>=200) return 'Plata'; return 'Bronce'; }
+function challengeProgress(ch){ var start=state.activeChallenges[ch.id]; if(!start) return 0; var from=parseKey(start); var days=ch.metric==='prs14'?14:7; var count=0; state.workouts.forEach(function(w){ var diff=daysBetween(start,w.date); if(diff>=0&&diff<days){ if(ch.metric==='workouts7') count++; if(ch.metric==='xp7') count+=w.xp; } }); if(ch.metric==='prs14'){ state.prs.forEach(function(p){ var diff=daysBetween(start,p.date); if(diff>=0&&diff<14) count++; }); } if(ch.metric==='days7'){ Object.keys(state.activity).forEach(function(k){ var diff=daysBetween(start,k); if(diff>=0&&diff<7) count++; }); } if(ch.metric==='custom'){ state.workouts.forEach(function(w){ var diff=daysBetween(start,w.date); if(diff>=0&&diff<14) count++; }); } return count; }
 
 var consent=null, canSave=false, state=defaultState();
 try{ var c=localStorage.getItem(CONSENT_KEY); if(c) consent=JSON.parse(c); }catch(e){}
@@ -742,8 +948,15 @@ function render(){
  $('sWorkouts').textContent=state.workouts.length;
  $('checkinBtn').disabled=!!(state.activity[todayKey()]||{}).checkin;
  $('checkinBtn').textContent=(state.activity[todayKey()]||{}).checkin?'Día de hoy ya sellado':'Sellar el día de hoy (+10 XP)';
- renderCalendar(); renderHistory(); renderMissions(); renderSkills(); renderBoss(); renderPRs(); renderAch(); renderShare();
+ renderCalendar(); renderHistory(); renderMissions(); renderSkills(); renderBoss(); renderPRs(); renderAch(); renderShare(); renderLeague(); renderChallenges(); renderStats(); renderExercises(); renderMeals(); renderNotifs(); renderCalcResults();
 }
+function renderLeague(){ var wk=mondayKey(); var myXp=state.weekXp[wk]||0; var tier=leagueTierFor(myXp); var el=$('leagueTier'); if(el) el.textContent='Liga '+tier; var lt=$('leagueTitle'); if(lt) lt.textContent='Liga '+tier+' — Semana actual'; $('lgMyXp').textContent=myXp; $('lgFriends').textContent=state.friends.length; var rows=state.friends.map(function(f){return {name:f.name, xp:f.xpWeek||0, me:false, id:f.id};}); rows.push({name:(state.profile.name||'Tú')+' (tú)', xp:myXp, me:true}); rows.sort(function(a,b){return b.xp-a.xp;}); var myPos=rows.findIndex(function(r){return r.me;})+1; $('lgPos').textContent=myPos+'º'; $('lgGap').textContent=rows.length?Math.max(0, rows[0].xp-myXp):0; $('rankingList').innerHTML=rows.map(function(r,i){ return '<div class="rank-row'+(r.me?' me':'')+'"><div class="rank-num'+(i<3?' top':'')+'">'+(i+1)+'</div><div style="flex:1"><strong>'+esc(r.name)+'</strong><br /><span class="small muted">'+(r.me?'Tu XP se actualiza solo al entrenar':'Rival')+'</span></div><span class="tag '+(i===0?'gold':'')+'">'+r.xp+' XP</span>'+(!r.me?'<button type="button" class="btn btn-ghost btn-sm" data-del-friend="'+r.id+'">Borrar</button>':'')+'</div>'; }).join('')||'<p class="muted">Sin rivales todavía.</p>'; }
+function renderChallenges(){ var pc=$('presetChallenges'); if(pc) pc.innerHTML=PRESET_CHALLENGES.map(function(ch){ var active=!!state.activeChallenges[ch.id]; var prog=active?challengeProgress(ch):0; var pct=Math.min(100, Math.round(100*prog/ch.target)); var claimed=!!state.challengeClaimed[ch.id+':'+(state.activeChallenges[ch.id]||'')]; var btn=!active?'<button type="button" class="btn btn-red btn-sm" data-accept-ch="'+ch.id+'">Aceptar reto</button>':(prog>=ch.target&&!claimed?'<button type="button" class="btn btn-red btn-sm" data-claim-ch="'+ch.id+'">Reclamar +'+ch.xp+' XP · +'+ch.coins+'</button>':(claimed?'<span class="tag ok">Completado</span>':'<span class="tag">En curso '+prog+'/'+ch.target+'</span>')); return '<article class="card"><h3>'+ch.t+'</h3><p class="small muted">Contra: '+ch.opp+'<br />'+ch.d+'</p><div class="progress-mini"><div style="width:'+pct+'%"></div></div>'+btn+'</article>'; }).join(''); var list=$('myChallengesList'); if(list){ var items=[]; PRESET_CHALLENGES.forEach(function(ch){ if(state.activeChallenges[ch.id]) items.push('<li><div><strong>'+ch.t+'</strong><br /><span class="small muted">'+challengeProgress(ch)+' / '+ch.target+'</span></div></li>'); }); state.customChallenges.forEach(function(ch){ var prog=challengeProgress({id:ch.id, metric:'custom'}); items.push('<li><div><strong>'+esc(ch.title)+'</strong><br /><span class="small muted">vs '+esc(ch.opponent)+' · '+prog+' / '+ch.target+' entrenos (14 días)</span></div>'+(prog>=ch.target?'<span class="tag ok">¡Ganado!</span>':'<span class="tag">Activo</span>')+'</li>'); }); list.innerHTML=items.length?items.join(''):'<li><span class="muted">Sin retos activos. Acepta uno arriba y empieza hoy.</span></li>'; } }
+function renderStats(){ var totalMin=state.workouts.reduce(function(a,w){return a+w.minutes;},0); var totalSets=state.workouts.reduce(function(a,w){return a+w.sets;},0); var kpis=[['Entrenos',state.workouts.length],['Minutos totales',totalMin],['Series totales',totalSets],['XP total',state.xp]]; $('statsKpis').innerHTML=kpis.map(function(k){return '<div class="card" style="text-align:center"><b style="font-family:Oswald,sans-serif;font-size:1.8rem">'+k[1].toLocaleString('es-ES')+'</b><br /><span class="small muted" style="text-transform:uppercase;font-weight:700">'+k[0]+'</span></div>';}).join(''); var html=''; var max=1; var days=[]; for(var i=13;i>=0;i--){ var d=new Date(); d.setDate(d.getDate()-i); var k=todayKey(d); var xpDay=state.workouts.filter(function(w){return w.date===k;}).reduce(function(a,w){return a+w.xp;},0); days.push({k:k,xp:xpDay,label:d.getDate()}); if(xpDay>max) max=xpDay; } html=days.map(function(d){ var h=Math.round(120*d.xp/max); return '<div class="bar-col"><span class="small" style="font-weight:700">'+(d.xp||'')+'</span><div class="bar" style="height:'+Math.max(4,h)+'px"></div><span class="small muted">'+d.label+'</span></div>'; }).join(''); $('chartXpDays').innerHTML=html; $('chartXpNote').textContent=state.workouts.length?'Mejor día: '+Math.max.apply(null,days.map(function(d){return d.xp;}))+' XP. La constancia gana a la intensidad suelta.':'Registra tu primer entreno para ver tu gráfica.'; var sess=['A','B','C','D']; $('chartSessions').innerHTML=sess.map(function(s){ var c=state.workouts.filter(function(w){return w.session===s;}).length; var pct=state.workouts.length?Math.round(100*c/state.workouts.length):0; return '<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><strong>Sesión '+s+'</strong><span>'+c+' entrenos · '+pct+'%</span></div><div class="progress-mini"><div style="width:'+pct+'%"></div></div></div>'; }).join(''); var wk=mondayKey(); var volWeek=state.workouts.filter(function(w){return mondayKey(parseKey(w.date))===wk;}).reduce(function(a,w){return a+w.sets;},0); $('chartVolume').innerHTML='<p><strong>'+volWeek+' series</strong> esta semana · <strong>'+totalSets+' series</strong> en total. Objetivo orientativo: progresar poco a poco sin disparar el volumen de golpe.</p>'; var lvl=levelFromXP(state.xp); var avgR=state.workouts.length?(state.workouts.reduce(function(a,w){return a+w.rpe;},0)/state.workouts.length).toFixed(1):'—'; var avgM=state.workouts.length?Math.round(totalMin/state.workouts.length):'—'; var bestW=Object.keys(state.weekXp).reduce(function(best,k){return (state.weekXp[k]>(state.weekXp[best]||0))?k:best;}, mondayKey()); $('stAvgRpe').textContent=avgR; $('stAvgMin').textContent=avgM; $('stBestWeek').textContent=bestW?(state.weekXp[bestW]||0)+' XP': '—'; if(lvl>=30){ $('levelProgressText').textContent='Nivel máximo alcanzado.'; $('levelProgressFill').style.width='100%'; } else { var cur=state.xp-cumXP(lvl), need=cumXP(lvl+1)-cumXP(lvl); $('levelProgressText').textContent='Nivel '+lvl+' → '+(lvl+1)+': te faltan '+(need-cur)+' XP.'; $('levelProgressFill').style.width=Math.round(100*cur/need)+'%'; } }
+function renderExercises(){ var q=($('exSearch')?$('exSearch').value.toLowerCase():''); var f=$('exFilter')?$('exFilter').value:''; var filtered=EXERCISES.filter(function(e){ return (!f||e[1]===f)&&(!q||e[0].toLowerCase().indexOf(q)!==-1); }); $('exCount').textContent=filtered.length+' ejercicios'; $('exerciseGrid').innerHTML=filtered.map(function(e){ return '<article class="card ex-card"><span class="tag red">'+e[1]+'</span> <span class="tag">'+e[2]+'</span> <span class="tag gold">'+e[3]+'</span><h3 style="margin-top:10px">'+e[0]+'</h3><p class="small muted"><strong>'+e[4]+'</strong> orientativo</p><details><summary style="font-weight:700;cursor:pointer">Ver técnica</summary><p class="small" style="margin-top:6px">'+e[5]+'</p></details><button type="button" class="btn btn-ghost btn-sm" style="margin-top:10px" data-use-ex="'+esc(e[0])+'">Usar en entreno de hoy</button></article>'; }).join('')||'<p class="muted">Sin resultados para esa búsqueda.</p>'; }
+function renderMeals(){ var plan=MEAL_PLANS[state.mealGoal]||MEAL_PLANS.volumen; document.querySelectorAll('.meal-goal').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-goal')===state.mealGoal); }); $('mealPlanTitle').textContent=plan.title; $('mealPlanIntro').textContent=plan.intro; $('mealKcal').textContent=(state.kcalTarget||2800).toLocaleString('es-ES'); var prot=Math.round((state.weightKg||80)*2); $('mealProt').textContent=prot+' g'; $('mealMeals').textContent=plan.meals.length; $('mealGrid').innerHTML=plan.meals.map(function(m){ return '<div class="meal"><b>'+m[0]+'</b><p style="margin:6px 0">'+m[1]+'</p><span class="tag">'+m[2]+'</span></div>'; }).join(''); }
+function renderNotifs(){ var streak=computeStreak(); var todayDone=!!state.activity[todayKey()]; var last=lastActivityKey(); var items=[]; if(todayDone) items.push({cls:'good', t:'✅ Racha protegida hoy', d:'Ya has sellado hoy. Racha actual: '+streak+' días. Mañana, otra vez.'}); else if(last&&daysBetween(last,todayKey())===1) items.push({cls:'urgent', t:'⚠️ Tu racha de '+streak+' días está en riesgo', d:'Ayer sellaste, hoy aún no. Entrena o haz check-in antes de medianoche para no perderla.'}); else if(streak===0&&last) items.push({cls:'urgent', t:'Racha a cero', d:'Tu último día sellado fue el '+fmtDate(last)+'. Hoy es el día 1 de la nueva racha: sella y arranca.'}); else items.push({cls:'', t:'🔔 Empieza tu racha hoy', d:'Registra un entreno o sella el día para poner el contador en marcha.'}); if(streak>=7) items.push({cls:'good', t:'🔥 Semana de fuego', d:'Llevas '+streak+' días. Comparte tu tarjeta: es tu mejor anuncio.'}); var bossDmg=Math.min(state.weekXp[mondayKey()]||0,600); if(bossDmg>=300&&bossDmg<600) items.push({cls:'', t:'👹 Jefe semanal al '+Math.round(100*bossDmg/600)+'%', d:'Te faltan '+(600-bossDmg)+' XP de daño esta semana para derrotarlo.'}); $('notifList').innerHTML=items.map(function(n){ return '<div class="notif '+n.cls+'"><div><strong>'+n.t+'</strong><p class="small" style="margin:4px 0 0">'+n.d+'</p></div></div>'; }).join(''); $('streakRiskBox').textContent=todayDone?('Tranquilo: hoy ya está sellado. Racha: '+streak+' días · Recordatorio a las '+(state.notifTime||'18:00')+'.'):('Sin sellar hoy. Si no entrenas ni haces check-in, mañana la racha vuelve a 0. Recordatorio configurado a las '+(state.notifTime||'18:00')+'.'); var nt=$('notifTime'); if(nt&&document.activeElement!==nt) nt.value=state.notifTime||'18:00'; }
+function renderCalcResults(){ /* 1RM default */ var kg=100, reps=5; var epley=Math.round(kg*(1+reps/30)*10)/10; var brz=Math.round(kg*36/(37-reps)*10)/10; var el=$('rmResult'); if(el&&!el.dataset.done){ el.innerHTML='<p><strong>Epley:</strong> '+epley+' kg · <strong>Brzycki:</strong> '+brz+' kg</p><p class="small muted">Prueba con tus kilos y reps arriba.</p>'; } }
 function renderCalendar(){ var html=''; var d=new Date(); d.setDate(d.getDate()-34); for(var i=0;i<35;i++){ var k=todayKey(d); var on=!!state.activity[k]; html+='<div class="d'+(on?' on':'')+(k===todayKey()?' today':'')+'"><span>'+d.getDate()+'</span><small>'+(on?'HECHO':'')+'</small></div>'; d.setDate(d.getDate()+1); } $('calendar').innerHTML=html; }
 function renderHistory(){ var list=state.workouts.slice(-8).reverse(); if(!list.length){ $('historyList').innerHTML='<li><span class="muted">Todavía no hay entrenos registrados. El primero te espera arriba.</span></li>'; return; } $('historyList').innerHTML=list.map(function(w){ return '<li><div><strong>'+esc(SESSION_NAMES[w.session]||w.session)+'</strong><br /><span class="small muted">'+fmtDate(w.date)+' · '+w.minutes+' min · '+w.exercises+' ejercicios · '+w.sets+' series · RPE '+w.rpe+(w.note?' · '+esc(w.note):'')+'</span></div><span class="tag red">+'+w.xp+' XP</span></li>'; }).join(''); }
 function missionCard(m, isDaily){ var rec=isDaily?dayRec():weekRec(); var claimed=!!rec.claimed[m.id]; var done, cur, target;
@@ -806,6 +1019,32 @@ $('importFile').addEventListener('change', function(){ var f=this.files&&this.fi
 $('wipeBtn').addEventListener('click', function(){ $('wipeModal').style.display='flex'; });
 $('wipeCancel').addEventListener('click', function(){ $('wipeModal').style.display='none'; });
 $('wipeConfirm').addEventListener('click', function(){ try{ localStorage.removeItem(SAVE_KEY); localStorage.removeItem(CONSENT_KEY); }catch(e){} consent=null; canSave=false; state=defaultState(); avatarSel='dumbbell'; $('fName').value=''; $('fClass').value='fuerza'; renderAvatarChoices(); $('wipeModal').style.display='none'; render(); showBanner(false); toast('Todos tus datos se han borrado de este dispositivo.'); });
+
+/* ---------- NEW FEATURES EVENTS ---------- */
+var friendForm=$('friendForm'); if(friendForm) friendForm.addEventListener('submit', function(e){ e.preventDefault(); var n=$('frName').value.trim(); var x=Math.max(0,+$('frXp').value||0); if(!n) return; state.friends.push({id:Date.now(), name:n, xpWeek:x}); save(); render(); toast(n+' añadido al ranking'); $('frName').value=''; });
+var demoBtn=$('demoFriendsBtn'); if(demoBtn) demoBtn.addEventListener('click', function(){ [['Marcos',180],['Lucía',260],['Hugo',95],['Sara',340]].forEach(function(f,i){ if(!state.friends.some(function(x){return x.name===f[0];})) state.friends.push({id:Date.now()+i, name:f[0], xpWeek:f[1]}); }); save(); render(); toast('Rivales de ejemplo añadidos'); });
+document.addEventListener('click', function(e){ var del=e.target.closest('[data-del-friend]'); if(del){ state.friends=state.friends.filter(function(f){return String(f.id)!==del.getAttribute('data-del-friend');}); save(); render(); } var acc=e.target.closest('[data-accept-ch]'); if(acc){ state.activeChallenges[acc.getAttribute('data-accept-ch')]=todayKey(); save(); render(); toast('Reto aceptado. ¡A por ello!'); } var cl=e.target.closest('[data-claim-ch]'); if(cl){ var id=cl.getAttribute('data-claim-ch'); var ch=PRESET_CHALLENGES.filter(function(x){return x.id===id;})[0]; if(ch){ state.challengeClaimed[id+':'+state.activeChallenges[id]]=true; addCoins(ch.coins); addXP(ch.xp); save(); render(); toast('Reto completado: +'+ch.xp+' XP'); } } var use=e.target.closest('[data-use-ex]'); if(use){ var note=$('wNote'); if(note){ note.value=('Hoy: '+use.getAttribute('data-use-ex')); } document.getElementById('entreno').scrollIntoView({behavior:'smooth'}); toast('Ejercicio añadido a la nota del entreno'); } });
+var ccForm=$('customChallengeForm'); if(ccForm) ccForm.addEventListener('submit', function(e){ e.preventDefault(); var ch={id:'custom'+Date.now(), title:$('ccTitle').value.trim(), opponent:$('ccOpponent').value.trim(), target:Math.max(1,+$('ccTarget').value||4)}; state.customChallenges.push(ch); state.activeChallenges[ch.id]=todayKey(); save(); render(); toast('Reto lanzado contra '+ch.opponent); });
+var closeLeague=$('closeLeagueBtn'); if(closeLeague) closeLeague.addEventListener('click', function(){ var wk=mondayKey(); if(state.leagueClosed[wk]){ toast('Esta semana ya está cerrada'); return; } var myXp=state.weekXp[wk]||0; var rows=state.friends.map(function(f){return f.xpWeek||0;}); rows.push(myXp); rows.sort(function(a,b){return b-a;}); var pos=rows.indexOf(myXp)+1; var prize=pos===1?50:(pos===2?30:(pos===3?15:0)); state.leagueClosed[wk]=true; if(prize) addCoins(prize); save(); render(); toast(prize?('Semana cerrada: puesto '+pos+'º · +'+prize+' monedas'):('Semana cerrada: puesto '+pos+'º. La próxima, a por el podio.')); });
+var exSearch=$('exSearch'); if(exSearch) exSearch.addEventListener('input', renderExercises); var exFilter=$('exFilter'); if(exFilter) exFilter.addEventListener('change', renderExercises);
+document.addEventListener('click', function(e){ var g=e.target.closest('.meal-goal'); if(g){ state.mealGoal=g.getAttribute('data-goal'); if(state.mealGoal==='volumen') state.kcalTarget=Math.max(state.kcalTarget||2800, 2800); if(state.mealGoal==='definicion') state.kcalTarget=Math.min(state.kcalTarget||2400, 2400); save(); renderMeals(); } });
+/* timer */
+var timerSec=90, timerLeft=90, timerInt=null;
+function fmtTimer(s){ var m=Math.floor(s/60), ss=s%60; return ('0'+m).slice(-2)+':'+('0'+ss).slice(-2); }
+function drawTimer(){ $('timerDisplay').textContent=fmtTimer(timerLeft); var circ=578; $('timerCircle').style.strokeDashoffset=String(circ*(1-(timerSec?timerLeft/timerSec:0))); }
+function beep(){ try{ var ctx=new (window.AudioContext||window.webkitAudioContext)(); var o=ctx.createOscillator(), g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=880; g.gain.value=0.15; o.start(); setTimeout(function(){ o.stop(); ctx.close(); },600); }catch(e){} if(navigator.vibrate) navigator.vibrate([200,100,200]); }
+document.querySelectorAll('.rest-preset').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('.rest-preset').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); timerSec=timerLeft=+b.getAttribute('data-sec'); if(timerInt){clearInterval(timerInt); timerInt=null;} $('timerStatus').textContent='Listo'; drawTimer(); }); });
+var tStart=$('timerStart'); if(tStart) tStart.addEventListener('click', function(){ if(timerInt) return; $('timerStatus').textContent='Descansando…'; timerInt=setInterval(function(){ timerLeft--; drawTimer(); if(timerLeft<=0){ clearInterval(timerInt); timerInt=null; $('timerStatus').textContent='¡A por la siguiente serie!'; beep(); toast('Descanso terminado'); } },1000); });
+var tPause=$('timerPause'); if(tPause) tPause.addEventListener('click', function(){ if(timerInt){clearInterval(timerInt); timerInt=null; $('timerStatus').textContent='En pausa';} });
+var tReset=$('timerReset'); if(tReset) tReset.addEventListener('click', function(){ if(timerInt){clearInterval(timerInt); timerInt=null;} timerLeft=timerSec; $('timerStatus').textContent='Listo'; drawTimer(); });
+drawTimer();
+/* calculators */
+var rmForm=$('rmCalcForm'); if(rmForm) rmForm.addEventListener('submit', function(e){ e.preventDefault(); var kg=+$('rmKg').value, reps=+$('rmReps').value; var epley=Math.round(kg*(1+reps/30)*10)/10; var brz=reps<37?Math.round(kg*36/(37-reps)*10)/10:epley; var avg=Math.round(((epley+brz)/2)*10)/10; var rows=[95,90,85,80,75,70,65,60].map(function(p){ return '<tr><td>'+p+'%</td><td>'+Math.round(avg*p/100*10)/10+' kg</td><td>'+Math.max(1, Math.round((avg/(kg)-1)*30*(p/100)))+' reps orient.</td></tr>'; }).join(''); $('rmResult').dataset.done='1'; $('rmResult').innerHTML='<p style="font-size:1.3rem"><strong>1RM estimado: '+avg+' kg</strong></p><p class="small muted">Epley '+epley+' kg · Brzycki '+brz+' kg. Estimación, no lo intentes sin técnica y seguridad.</p><table><thead><tr><th>% 1RM</th><th>Kilos</th><th>Uso</th></tr></thead><tbody>'+[95,90,85,80,75,70].map(function(p){return '<tr><td>'+p+'%</td><td>'+Math.round(avg*p/100*10)/10+' kg</td><td>'+(p>=85?'Fuerza':(p>=75?'Hipertrofia':'Técnica / volumen'))+'</td></tr>';}).join('')+'</tbody></table>'; });
+var kcalForm=$('kcalForm'); if(kcalForm) kcalForm.addEventListener('submit', function(e){ e.preventDefault(); var sex=$('kSex').value, age=+$('kAge').value, w=+$('kWeight').value, h=+$('kHeight').value, act=parseFloat($('kAct').value), goal=$('kGoal').value; var bmr= sex==='m' ? (10*w+6.25*h-5*age+5) : (10*w+6.25*h-5*age-161); var tdee=Math.round(bmr*act); var target=tdee+(goal==='volumen'?300:(goal==='definicion'?-400:0)); var prot=Math.round(w*2); var fat=Math.round(target*0.25/9); var carbs=Math.max(0, Math.round((target-prot*4-fat*9)/4)); state.kcalTarget=target; state.weightKg=w; state.mealGoal=goal; save(); $('kcalResult').innerHTML='<p><strong>BMR:</strong> '+Math.round(bmr)+' kcal · <strong>TDEE:</strong> '+tdee+' kcal</p><p style="font-size:1.25rem"><strong>Objetivo: '+target+' kcal/día</strong></p><p class="small">Proteína '+prot+' g · Grasas '+fat+' g · Carbohidratos '+carbs+' g</p><p class="small muted">Tu plan de comidas se ha actualizado con este objetivo.</p>'; renderMeals(); toast('Calorías calculadas: '+target+' kcal'); });
+/* notifs */
+var saveNotif=$('saveNotifBtn'); if(saveNotif) saveNotif.addEventListener('click', function(){ state.notifTime=$('notifTime').value||'18:00'; save(); renderNotifs(); toast('Recordatorio guardado a las '+state.notifTime); });
+var enableNotif=$('enableBrowserNotif'); if(enableNotif) enableNotif.addEventListener('click', function(){ if(!('Notification' in window)){ toast('Tu navegador no soporta avisos aquí'); return; } Notification.requestPermission().then(function(p){ $('notifState').textContent='Avisos navegador: '+p; toast(p==='granted'?'Avisos del navegador activados en este dispositivo':'Permiso no concedido: '+p); }); });
+var testNotif=$('testNotifBtn'); if(testNotif) testNotif.addEventListener('click', function(){ var msg='Racha actual: '+computeStreak()+' días. '+(state.activity[todayKey()]?'Hoy ya está sellado.':'Hoy aún no has sellado: protege tu racha.'); if('Notification' in window && Notification.permission==='granted'){ try{ new Notification('DARK MUSCLE RPG — Tu racha', {body:msg}); }catch(e){} } toast(msg); });
 
 /* ---------- COOKIES ---------- */
 var pendSave=true, pendAds=false;
